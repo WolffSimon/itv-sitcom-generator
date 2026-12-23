@@ -50,6 +50,7 @@ The sponsors are:
 - Northex Defence Dynamics
 - the university: a qualification or civic dignity, a preposterously short time, a mid-century also-ran and a tier 2 city. About 1 in 4 of these is accredited by a rural Kenyan county's Board of Education.
 - Learnera, with a named reaction of organic synthesis
+- Bulsara & May, solicitors, with an archaic or peculiar offence ("Accused of handling salmon in suspicious circumstances? Call Bulsara & May NOW.")
 - period brands: Birds Eye Potato Waffles ("They're waffly versatile!"), Birds Eye Grillsteaks ("We hope it's chips!"), Cookeen ("Give us a little lift with Cookeen!") and Cadbury's Smash
 
 ## Adding jokes
