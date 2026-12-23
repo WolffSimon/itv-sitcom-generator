@@ -2,17 +2,17 @@
 
 Title cards for British sitcoms of 1966 to 1989 that were never made.
 
-> **Oh Mr Khrushchev, I Didn't Know You Were In**
-> Yorkshire, 1985
+> **Oh Mr Pelmet, I Didn't Know You Were The Foreman**
+> Southern, 1983
 >
-> Mr Khrushchev: Alfie Bass · Mr Blenkinsop: Richard Hearn
+> Mr Pelmet: Tom Courtenay · Mr Blenkinsop: Richard Hearn
 >
-> Now available on Pluto. *Contains language and attitudes of the time.*
+> Now available as a bootleg DVD at Crich Car Boot. *Contains language and attitudes of the time.*
 >
-> Earn your statue in the market square in two evenings at Jeremy Thorpe\* University, Samarkand.
+> Earn your Deputy Lieutenancy in ninety minutes at Jeremy Thorpe\* University, Curitiba.
 > \*Not the famous one
 
-That is card `#pg7`. Every card is put together at random from a recursive grammar. The programmes, the sponsors and the universities are all made up. The cast lists name real actors, and the sponsor lines name real politicians, places and chemical reactions, purely as jokes. This project has nothing to do with ITV.
+That is card `#p2k`. Every card is put together at random from a recursive grammar. The programmes and the universities are made up. The cast lists name real actors, and the sponsor lines name real politicians, places, chemical reactions and old British brands, purely as jokes. None of them sponsored anything here. This project has nothing to do with ITV.
 
 ## Running it
 
@@ -39,7 +39,7 @@ A title is "Oh {name}, I Didn't Know You Were {ending}". The ending can be anoth
 | ": Deep Space Nine" or " DSV" | 1 in 400 each, at every level |
 | The ending is "The Rabbi" | 1 in 13 |
 | A second place to watch it | about 1 in 3 |
-| A sponsor | 1 in 3 |
+| A sponsor | every card |
 | A content warning | about 1 in 3, and always with the "Black" and "Afro-Caribbean" endings |
 
 The cast is every character named in the title, plus one to three supporting characters, each played by an actor picked at random. Actors can play more than one part. Whenever a title ends in "Mr Pastry", Richard Hearn plays Mr Pastry.
@@ -50,12 +50,13 @@ The sponsors are:
 - Northex Defence Dynamics
 - the university: a qualification or civic dignity, a preposterously short time, a mid-century also-ran and a tier 2 city. About 1 in 4 of these is accredited by a rural Kenyan county's Board of Education.
 - Learnera, with a named reaction of organic synthesis
+- period brands: Birds Eye Potato Waffles ("They're waffly versatile!"), Birds Eye Grillsteaks ("We hope it's chips!"), Cookeen, Cadbury's Smash and Double Diamond
 
 ## Adding jokes
 
 Everything the generator can say is in the lists at the top of the script in `index.html`, under "The grammar". Add to a list and the new entry can turn up at once.
 
-One thing to know: a card's code fixes a sequence of random numbers, not a choice. If a list gets longer, the same number can land on a different entry, so some old links will show something different. Two places avoid this. "The Rabbi" and the Learnera sponsor each take a slice from the top of every existing entry's share, so only the cards that land in that slice change. The cast is drawn after everything else, so adding actors never changes a title.
+One thing to know: a card's code fixes a sequence of random numbers, not a choice. If a list gets longer, the same number can land on a different entry, so some old links will show something different. Two things avoid this. "The Rabbi", the Learnera sponsor and the period brands each take a slice from the top of every existing entry's share, so only the cards that land in that slice change. The cast is drawn after everything else, so adding actors never changes a title.
 
 ## Licence
 
