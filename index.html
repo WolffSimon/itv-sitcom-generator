@@ -102,14 +102,14 @@ function make(seed){
   const r = rng(seed), pick = a => a[Math.floor(r() * a.length)];
   let flagged = false;
   const named = [];
-  let pastry = false;
+  let pastry = false, deepest = 0;
   // One draw decides the sequel: The Next Generation from the bottom of the range, then the moderate ones, and the rare ones from the very top.
   const sequel = u => u < NEXT_GEN ? ': The Next Generation'
     : u < NEXT_GEN + MID * MID_SEQUELS.length ? MID_SEQUELS[Math.floor((u - NEXT_GEN) / MID)]
     : u > 1 - RARE * RARE_SEQUELS.length ? RARE_SEQUELS[Math.floor((1 - u) / RARE)] : '';
   const credit = () => `${pick(REGIONS)}, ${YEARS[0] + Math.floor(r() * (YEARS[1] - YEARS[0] + 1))}`;
   const title = depth => {
-    const name = pick(NAMES); named.push(name);
+    const name = pick(NAMES); named.push(name); if (depth > deepest) deepest = depth;
     let end;
     if (r() < NEST && depth < 40) end = title(depth + 1) + (r() < CREDITED ? ` (${credit()})` : '');
     else { const u = r(), i = Math.floor(u * ENDINGS.length), f = u * ENDINGS.length - i; end = (f > 1 - RABBI ? 'The Rabbi' : ENDINGS[i]).replace('{name}', () => { const n = pick(NAMES); named.push(n); return n; }); if (WARN_ALWAYS.includes(end)) flagged = true; if (end === 'Mr Pastry') pastry = true; }
@@ -129,6 +129,7 @@ function make(seed){
   for (let i = 0; i < k; i++) roles.push(extra.splice(Math.floor(r() * extra.length), 1)[0]);
   const cast = roles.map(role => [role, pick(ACTORS)]);
   if (pastry) cast.splice(nNamed, 0, ['Mr Pastry', 'Richard Hearn']); // Richard Hearn always plays Mr Pastry
+  if (deepest >= 2) cast.splice(nNamed + (pastry ? 1 : 0), 0, ['Mr Hofstadter', pick(ACTORS)]); // three programmes deep or more: Mr Hofstadter joins the cast (from 24 December)
   return {title: t, credit: c, warning, card, sponsor, cast, avail: `Now available ${where}.`};
 }
 

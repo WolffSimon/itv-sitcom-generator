@@ -42,7 +42,7 @@ A title is "Oh {name}, I Didn't Know You Were {ending}". The ending can be anoth
 | A sponsor | every card |
 | A content warning | about 1 in 3, and always with the "Black" and "Afro-Caribbean" endings |
 
-The cast is every character named in the title, plus one to three supporting characters, each played by an actor picked at random. Actors can play more than one part. Whenever a title ends in "Mr Pastry", Richard Hearn plays Mr Pastry.
+The cast is every character named in the title, plus one to three supporting characters, each played by an actor picked at random. Actors can play more than one part. Whenever a title ends in "Mr Pastry", Richard Hearn plays Mr Pastry. Whenever programmes are nested three deep or more, Mr Hofstadter joins the cast.
 
 The sponsors are:
 - Innes and Stanshall, with an instrument ("Because Credit Default Swaps don't have to be taxing.")
