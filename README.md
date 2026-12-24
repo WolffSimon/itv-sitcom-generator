@@ -9,10 +9,10 @@ Title cards for British sitcoms of 1966 to 1989 that were never made.
 >
 > Now available as a bootleg DVD at Crich Car Boot. *Contains language and attitudes of the time.*
 >
-> Earn your Deputy Lieutenancy in ninety minutes at Jeremy Thorpe\* University, Curitiba.
+> Earn your EdD in ninety minutes at Jeremy Thorpe\* University, Curitiba.
 > \*Not the famous one
 
-That is card `#p2k`. Every card is put together at random from a recursive grammar. The programmes and the universities are made up. The cast lists name real actors, and the sponsor lines name real politicians, places, chemical reactions and old British brands, purely as jokes. None of them sponsored anything here. This project has nothing to do with ITV.
+That is card `#p2k`. Every card is put together at random from a recursive grammar. The programmes and the universities are made up. The cast lists name real actors, and the sponsor lines name real politicians, places, chemical reactions and old British brands, purely as jokes. Gilmour & Waters LLP and Bulsara & May are invented firms. None of them sponsored anything here. This project has nothing to do with ITV.
 
 ## Running it
 
@@ -42,22 +42,23 @@ A title is "Oh {name}, I Didn't Know You Were {ending}". The ending can be anoth
 | A sponsor | every card |
 | A content warning | about 1 in 3, and always with the "Black" and "Afro-Caribbean" endings |
 
-The cast is every character named in the title, plus one to three supporting characters, each played by an actor picked at random. Actors can play more than one part. Whenever a title ends in "Mr Pastry", Richard Hearn plays Mr Pastry. Whenever programmes are nested three deep or more, the card ends its cast with "Guest starring Mr Hofstadter as Mr Hofstadter".
+The cast is every character named in the title, plus one to three supporting characters, each played by an actor picked at random. Actors can play more than one part. Whenever a title ends in "Mr Pastry", Richard Hearn plays Mr Pastry. Whenever programmes are nested three deep or more, the card ends its cast with "Guest starring Mr Hofstadter as Mr Hofstadter". Don Warrington is in the company, but he is never cast as the character the title calls Black or Afro-Caribbean.
 
 The sponsors are:
 - Innes and Stanshall, with an instrument ("Because Credit Default Swaps don't have to be taxing.")
 - Gorman Roberts, with an instrument ("Thinking of getting into Tontines? Talk to Gorman Roberts.")
 - Northex Defence Dynamics
-- the university: a qualification or civic dignity, a preposterously short time, a mid-century also-ran and a tier 2 city. About 1 in 4 of these is accredited by a rural Kenyan county's Board of Education.
+- the university: a qualification, doctorate or civic dignity, a preposterously short time, an also-ran (Michael Heseltine among them) and a tier 2 city. About 1 in 4 of these is accredited by a rural Kenyan county's Board of Education.
 - Learnera, with a named reaction of organic synthesis
 - Bulsara & May, solicitors, with an archaic or peculiar offence ("Accused of handling salmon in suspicious circumstances? Call Bulsara & May NOW.")
+- Gilmour & Waters LLP, who would like it to be known that Mr Waters is no longer a member of their partnership
 - period brands: Birds Eye Potato Waffles ("They're waffly versatile!"), Birds Eye Grillsteaks ("We hope it's chips!"), Cookeen ("Give us a little lift with Cookeen!") and Cadbury's Smash
 
 ## Adding jokes
 
 Everything the generator can say is in the lists at the top of the script in `index.html`, under "The grammar". Add to a list and the new entry can turn up at once.
 
-One thing to know: a card's code fixes a sequence of random numbers, not a choice. If a list gets longer, the same number can land on a different entry, so some old links will show something different. Two things avoid this. "The Rabbi", the Learnera sponsor and the period brands each take a slice from the top of every existing entry's share, so only the cards that land in that slice change. The cast is drawn after everything else, so adding actors never changes a title.
+One thing to know: a card's code fixes a sequence of random numbers, not a choice. If a list gets longer, the same number can land on a different entry, so some old links will show something different. Two things avoid this. "The Rabbi", Don Warrington, the newer sponsors, the doctorates and Michael Heseltine each take a slice from the top of every existing entry's share, so only the cards that land in that slice change. (A card that lands on the Gilmour & Waters notice also gets a new warning and cast, because the notice uses fewer random numbers than the line it replaces.) The cast is drawn after everything else, so adding actors never changes a title.
 
 ## Licence
 
