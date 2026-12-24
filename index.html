@@ -129,7 +129,7 @@ function make(seed){
   for (let i = 0; i < k; i++) roles.push(extra.splice(Math.floor(r() * extra.length), 1)[0]);
   const cast = roles.map(role => [role, pick(ACTORS)]);
   if (pastry) cast.splice(nNamed, 0, ['Mr Pastry', 'Richard Hearn']); // Richard Hearn always plays Mr Pastry
-  if (deepest >= 2) cast.splice(nNamed + (pastry ? 1 : 0), 0, ['Mr Hofstadter', pick(ACTORS)]); // three programmes deep or more: Mr Hofstadter joins the cast (from 24 December)
+  if (deepest >= 2) cast.push(['Guest starring', 'Mr Hofstadter as Mr Hofstadter']); // three programmes deep or more (from 24 December)
   return {title: t, credit: c, warning, card, sponsor, cast, avail: `Now available ${where}.`};
 }
 
@@ -153,7 +153,7 @@ const fresh = () => Math.floor(Math.random() * 4294967296);
 $('next').addEventListener('click', () => { past.push(seed); show(fresh()); });
 $('back').addEventListener('click', () => { if (past.length) show(past.pop()); });
 $('copy').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText([`${now.title} (${now.credit}).`, 'Cast: ' + now.cast.map(([role, actor]) => `${role} (${actor})`).join(', ') + '.', `${now.avail} ${now.warning}`.trim(), now.sponsor].filter(Boolean).join('\n\n')); $('copy').textContent = 'Copied'; }
+  try { await navigator.clipboard.writeText([`${now.title} (${now.credit}).`, 'Cast: ' + now.cast.map(([role, actor]) => role === 'Guest starring' ? 'guest starring ' + actor : `${role} (${actor})`).join(', ') + '.', `${now.avail} ${now.warning}`.trim(), now.sponsor].filter(Boolean).join('\n\n')); $('copy').textContent = 'Copied'; }
   catch (e) { $('copy').textContent = 'Copy failed'; }
 });
 addEventListener('resize', fit);
