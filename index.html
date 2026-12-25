@@ -62,6 +62,8 @@ const SUPPORTING = ['Mr Blenkinsop','Ms Fozzet','Dr Zizek','Mrs Mandelbrot','Nur
 const ACTORS = ['Leonard Rossiter','Miriam Karlin','Richard Hearn','John Bluthal','Liz Smith','Una Stubbs','Alfie Bass','Vasily Kuznetsov','Robert Lindsay','Tom Courtenay','Julie Christie'];
 const WARRINGTON = 1/12; // Don Warrington takes the top twelfth of every actor's draw (from 24 December), but is never cast as a character the title calls Black or Afro-Caribbean
 const ENDINGS = ['Black','Afro-Caribbean','The Vicar','My Husband','Dead','In','Upstairs','Welsh','Mr Pastry','Miriam Karlin','The Foreman','Also {name}'];
+const ASTABLE = 1/100; // the whole title is Mr Astable's, from the top hundredth of every name's first draw (from 25 December)
+const ASTABLE_TITLE = 'Oh Mr Astable, I Didn’t Know You Could Be Used As An Analogue To Digital Converter';
 const RABBI = 1/13; // 'The Rabbi' takes the top thirteenth of every ending's draw, so older links keep their endings
 const REGIONS = ['Southern','Anglia','ATV','LWT','Thames','Yorkshire','Rutland Weekend Television'];
 const AIRLINES = ['Oman Air','El Al','Qantas','Loganair','Hinterland Aviation','Derek’s Mate’s Rental Cessna'];
@@ -119,7 +121,9 @@ function make(seed){
     : u > 1 - RARE * RARE_SEQUELS.length ? RARE_SEQUELS[Math.floor((1 - u) / RARE)] : '';
   const credit = () => `${pick(REGIONS)}, ${YEARS[0] + Math.floor(r() * (YEARS[1] - YEARS[0] + 1))}`;
   const title = depth => {
-    const name = pick(NAMES); named.push(name); if (depth > deepest) deepest = depth;
+    const u0 = r(), i0 = Math.floor(u0 * NAMES.length);
+    if (depth === 0 && u0 * NAMES.length - i0 > 1 - ASTABLE) { named.push('Mr Astable'); return ASTABLE_TITLE; }
+    const name = NAMES[i0]; named.push(name); if (depth > deepest) deepest = depth;
     let end;
     if (r() < NEST && depth < 40) end = title(depth + 1) + (r() < CREDITED ? ` (${credit()})` : '');
     else { const u = r(), i = Math.floor(u * ENDINGS.length), f = u * ENDINGS.length - i; end = (f > 1 - RABBI ? 'The Rabbi' : ENDINGS[i]).replace('{name}', () => { const n = pick(NAMES); named.push(n); return n; }); if (WARN_ALWAYS.includes(end)) { flagged = true; black.add(name); } if (end === 'Mr Pastry') pastry = true; }

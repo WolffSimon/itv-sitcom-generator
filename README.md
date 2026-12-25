@@ -44,6 +44,8 @@ A title is "Oh {name}, I Didn't Know You Were {ending}". The ending can be anoth
 
 The cast is every character named in the title, plus one to three supporting characters, each played by an actor picked at random. Actors can play more than one part. Whenever a title ends in "Mr Pastry", Richard Hearn plays Mr Pastry. Whenever programmes are nested three deep or more, the card ends its cast with "Guest starring Mr Hofstadter as Mr Hofstadter". Don Warrington is in the company, but he is never cast as the character the title calls Black or Afro-Caribbean.
 
+About one card in a hundred is not one of these at all: it is *Oh Mr Astable, I Didn't Know You Could Be Used As An Analogue To Digital Converter*, with Mr Astable in the cast.
+
 The sponsors are:
 - Innes and Stanshall, with an instrument ("Because Credit Default Swaps don't have to be taxing.")
 - Buckingham, Nicks and Partners, with an instrument ("Thinking of getting into Tontines? Talk to Buckingham, Nicks and Partners.")
@@ -58,7 +60,7 @@ The sponsors are:
 
 Everything the generator can say is in the lists at the top of the script in `index.html`, under "The grammar". Add to a list and the new entry can turn up at once.
 
-One thing to know: a card's code fixes a sequence of random numbers, not a choice. If a list gets longer, the same number can land on a different entry, so some old links will show something different. Two things avoid this. "The Rabbi", Don Warrington, the newer sponsors, the doctorates, the newer candidates and Farnborough, Iowa each take a slice from the top of every existing entry's share, so only the cards that land in that slice change. (A card that lands on the Gilmour & Waters notice also gets a new warning and cast, because the notice uses fewer random numbers than the line it replaces.) The cast is drawn after everything else, so adding actors never changes a title.
+One thing to know: a card's code fixes a sequence of random numbers, not a choice. If a list gets longer, the same number can land on a different entry, so some old links will show something different. Two things avoid this. "The Rabbi", Mr Astable, Don Warrington, the newer sponsors, the doctorates, the newer candidates and Farnborough, Iowa each take a slice from the top of every existing entry's share, so only the cards that land in that slice change. (A card that lands on the Gilmour & Waters notice also gets a new warning and cast, because the notice uses fewer random numbers than the line it replaces.) The cast is drawn after everything else, so adding actors never changes a title.
 
 ## Licence
 
