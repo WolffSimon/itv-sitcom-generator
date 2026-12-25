@@ -12,7 +12,7 @@ Title cards for British sitcoms of 1966 to 1989 that were never made.
 > Earn your EdD in ninety minutes at Jeremy Thorpe\* University, Curitiba.
 > \*Not the famous one
 
-That is card `#p2k`. Every card is put together at random from a recursive grammar. The programmes and the universities are made up. The cast lists name real actors, and the sponsor lines name real politicians, places, chemical reactions and old British brands, purely as jokes. Gilmour & Waters LLP and Bulsara & May are invented firms. None of them sponsored anything here. This project has nothing to do with ITV.
+That is card `#p2k`. Every card is put together at random from a recursive grammar. The programmes and the universities are made up. The cast lists name real actors, and the sponsor lines name real politicians, places, chemical reactions and old British brands, purely as jokes. Gilmour & Waters LLP, Bulsara & May and Buckingham, Nicks and Partners are invented firms. None of them sponsored anything here. This project has nothing to do with ITV.
 
 ## Running it
 
@@ -46,7 +46,7 @@ The cast is every character named in the title, plus one to three supporting cha
 
 The sponsors are:
 - Innes and Stanshall, with an instrument ("Because Credit Default Swaps don't have to be taxing.")
-- Gorman Roberts, with an instrument ("Thinking of getting into Tontines? Talk to Gorman Roberts.")
+- Buckingham, Nicks and Partners, with an instrument ("Thinking of getting into Tontines? Talk to Buckingham, Nicks and Partners.")
 - Northex Defence Dynamics
 - the university: a qualification, doctorate or civic dignity, a preposterously short time, an also-ran (Michael Heseltine and Rosie Barnes among them) and a tier 2 city, or Farnborough, Iowa. About 1 in 4 of these is accredited by a rural Kenyan county's Board of Education.
 - Learnera, with a named reaction of organic synthesis
