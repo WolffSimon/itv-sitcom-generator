@@ -162,11 +162,12 @@ function make(seed){
     return `Oh ${name}, I Didn’t Know You Were ${end}${sequel(r())}`;
   };
   const place = p => p.replace('{airline}', () => pick(AIRLINES));
-  // A dropped place hands its draw on to the places still in the list, so other cards are untouched.
-  const pickPlace = list => { const u = r(), i = Math.floor(u * list.length); if (!DROPPED.includes(list[i])) return list[i]; const rest = list.filter(p => !DROPPED.includes(p)); return rest[Math.min(rest.length - 1, Math.floor((u * list.length - i) * rest.length))]; };
-  const t = title(0), c = credit(), a = pickPlace(PLACES);
+  // A dropped place hands its draw on to a place that needs no further draw (and is not already on the card), and the second place is still drawn
+  // from the list as it was, so only the dropped place's own cards change, and only in where they are available.
+  const drawPlace = (list, avoid) => { const u = r(), i = Math.floor(u * list.length); if (!DROPPED.includes(list[i]) && list[i] !== avoid) return [list[i], list[i]]; const rest = list.filter(p => !DROPPED.includes(p) && !p.includes('{') && p !== avoid); return [list[i], rest[Math.min(rest.length - 1, Math.floor((u * list.length - i) * rest.length))]]; };
+  const t = title(0), c = credit(), [raw, a] = drawPlace(PLACES);
   let where = place(a);
-  if (r() < TWO_PLACES) where += ' and ' + place(pickPlace(PLACES.filter(p => p !== a)));
+  if (r() < TWO_PLACES) where += ' and ' + place(drawPlace(PLACES.filter(p => p !== raw), a)[1]);
   const card = pick(CARDS);
   const fill = s => s.replace(/\{(\w+)\}/g, (_, k) => draw(LISTS[k]));
   const sponsorPick = () => { const u = r(), i = Math.floor(u * SPONSORS.length), f = u * SPONSORS.length - i; return f > 1 - LEARNERA ? 'Learn {process} on Learnera.' : f > 1 - LEARNERA - BRANDED ? pick(BRANDS) : f > 1 - LEARNERA - BRANDED - BULSARA ? 'Accused of {crime}? Call Bulsara & May NOW.' : f > 1 - LEARNERA - BRANDED - BULSARA - GILMOUR ? NOTICE : SPONSORS[i]; };
