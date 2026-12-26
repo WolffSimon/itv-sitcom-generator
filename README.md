@@ -2,7 +2,7 @@
 
 Title cards for British sitcoms of 1966 to 1989 that were never made.
 
-> **Oh Mr Pelmet, I Didn't Know You Were The Foreman**
+> **Oh Mr Pelmet, I Didn't Know You Were A Freemason**
 > Southern, 1983
 >
 > Mr Pelmet: Tom Courtenay · Mr Blenkinsop: Richard Hearn
@@ -51,12 +51,12 @@ About one card in twenty rolls its programme's end credits instead: a *You Have 
 The sponsors are:
 - Innes and Stanshall, with an instrument ("Because Credit Default Swaps don't have to be taxing.")
 - Buckingham, Nicks and Partners, with an instrument ("Thinking of getting into Tontines? Talk to Buckingham, Nicks and Partners.")
-- Northex Defence Dynamics
+- Northex Defence Dynamics ("If you want peace, prepare for war.")
 - the university: a qualification, doctorate or civic dignity, a preposterously short time, an also-ran (Michael Heseltine and Rosie Barnes among them) and a tier 2 city, or Farnborough, Iowa. About 1 in 4 of these is accredited by a rural Kenyan county's Board of Education.
 - Learnera, with a named reaction of organic synthesis
 - Bulsara & May, solicitors, with an archaic or peculiar offence ("Accused of handling salmon in suspicious circumstances? Call Bulsara & May NOW.")
 - Gilmour & Waters LLP, who would like it to be known that Mr Waters is no longer a member of their partnership
-- period brands: Birds Eye Potato Waffles ("They're waffly versatile!"), Birds Eye Grillsteaks ("We hope it's chips!"), Cookeen ("Give us a little lift with Cookeen!") and Cadbury's Smash
+- period brands: Birds Eye Potato Waffles ("They're waffly versatile!"), Birds Eye Grillsteaks ("We hope it's chips!"), Cookeen ("Give us a little lift with Cookeen!") and Cadbury's Smash ("For mash get Smash!")
 
 ## Adding jokes
 
