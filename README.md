@@ -12,7 +12,7 @@ Title cards for British sitcoms of 1966 to 1989 that were never made.
 > Earn your EdD in ninety minutes at Jeremy Thorpe\* University, Curitiba.
 > \*Not the famous one
 
-That is card `#p2k`. Every card is put together at random from a recursive grammar. The programmes and the universities are made up. The cast lists name real actors, and the sponsor lines name real politicians, places, chemical reactions and old British brands, purely as jokes. Gilmour & Waters LLP, Bulsara & May, Buckingham, Nicks and Partners, Amodei and Amodei and Huang and Co. are invented firms. None of them sponsored anything here. This project has nothing to do with ITV.
+That is card `#p2k`. Every card is put together at random from a recursive grammar. The programmes and the universities are made up. The cast lists name real actors, and the sponsor lines name real politicians, places, chemical reactions and old British brands, purely as jokes. Gilmour & Waters LLP, Bulsara & May, Buckingham, Nicks and Partners, Amodei and Amodei, Huang and Co. and Altman & Sons Fine Menswear are invented firms. None of them sponsored anything here. This project has nothing to do with ITV.
 
 ## Running it
 

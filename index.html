@@ -79,6 +79,7 @@ const ASTABLE_TITLE = 'Oh Mr Astable, I Didn’t Know You Could Be Used As An An
 const WATCHING = 1/20;
 // The end credits' own sponsors (from 26 December): half the rolls keep the card's sponsor, a quarter each go to these.
 const ROLL_SPONSORS = ['Accused of violating bio security, finding zero day exploits and repeating song lyrics? Call Amodei and Amodei NOW!','Sponsored by Huang and Co. We hope it’s chips!'];
+const grow = (base, added, dropped = []) => ({base, added, dropped}); // a dropped base entry hands its draw to the added ones
 const GAGS = ['{role} will return in {bond}.','{role}’s {garment} by {outfitter}.','Filmed entirely on location {location} and {studio}.','The producers wish to thank {thanked} for their {favour}.','{role} appeared by kind permission of {permitter}.','No {animals} were harmed in the making of this programme, {exception}.','Any resemblance to persons living or dead is {resemblance}.','Theme tune {theme}.'];
 const GAG_LISTS = {
   bond: ['Dr. No','From Russia with Love','Goldfinger','Terror of the Autons','You Only Live Twice','The Brain of Morbius','City of Death','Live and Let Die','The Man with the Golden Gun','The Spy Who Loved Me','Moonraker','I, CLAVDIVS','Octopussy','A View to a Kill','The Living Daylights','Blue Mountains'], // Bond films, and five that are not (from 26 December)
@@ -88,7 +89,10 @@ const GAG_LISTS = {
   studio: ['at Teddington Studios','at Elstree Studios','at Granada Studios'],
   thanked: ['the White Fish Authority','the Grand Duchy of Luxembourg','the people of Rutland','the Central Electricity Generating Board','Sub-Regional Headquarters 10.2, Hack Green','the Rural Dean of Halifax','Richard Shops','the Decimal Currency Board','the Accountant General’s Division','the Lord High Admiral of the Wash','the Housing Commissioner for Clay Cross','Gibb Bros Tanners and Leatherworkers','Georgiou and Son Ironmongers of Distinction'], // workshopped with him, 26 December
   favour: ['forbearance','discretion','silence','assistance in the matter of the goat','loan of a hovercraft','loan of a pencil'],
-  permitter: ['the Lord Chamberlain','the Inland Revenue','Her Majesty’s Prison Service','the Bishop of Bath and Wells','the Jockey Club','the Royal Society for the Prevention of Accidents','the Hovercraft Development Board'],
+  permitter: grow(['the Lord Chamberlain','the Inland Revenue','Her Majesty’s Prison Service','the Bishop of Bath and Wells','the Jockey Club','the Royal Society for the Prevention of Accidents','the Hovercraft Development Board'],
+    ['the Housing Commissioner for Clay Cross','the Official Receiver','the Coal Development Board','the Milk Marketing Board','Her Majesty’s Inspectorate of Constabulary','the Serious Fraud Office','Altman & Sons Fine Menswear'],
+    ['the Bishop of Bath and Wells','the Jockey Club','the Hovercraft Development Board']), // his, 26 December
+
   animals: ['badgers','ferrets','goats','budgerigars','tortoises','Shetland ponies','carp','owls'],
   exception: ['except emotionally','except in the Christmas special','except during the outside broadcast','except the one in the opening titles'],
   resemblance: ['purely coincidental','deeply regretted','the subject of ongoing litigation','entirely the fault of Mr Hofstadter','inevitable'],
@@ -114,7 +118,6 @@ const MORE_INSTRUMENTS = ['Altcoins','Meme Coins','the Shell Game','Fraud']; // 
 const SINGULAR = ['the Shell Game','Fraud']; // these take “doesn’t”
 // The university sponsor: a level 7 qualification, a doctorate or an unlikely civic dignity, a preposterously short time, an unsuccessful candidate, a tier 2 city in a middle-income country.
 // grow(list, added): the added entries take a slice from the top of every existing entry's share, so older links keep what they drew. Put the newest addition first.
-const grow = (base, added) => ({base, added});
 const AWARDS = grow(['MBA','Executive MBA','LLM','MPhil','MRes','Master of Public Administration','MSc in Forensic Accountancy','MSc in Supply Chain Resilience','MA in Heritage Management','LLM in Maritime Law','Freedom of the City','knighthood','papal knighthood','peerage','honorary consulship','Deputy Lieutenancy','OBE','blue plaque','statue in the market square','Keys to the City'],
   ['PhD','DPhil','Doctor of Business Administration','EdD','Doctor of Ministry','DLitt','LLD','Doctor of Divinity']); // doctorates, from 24 December
 const PERIODS = ['a long weekend','eleven days','a single afternoon','three lunchtimes','forty-eight hours','one bank holiday','the length of a ferry crossing','a fortnight (including travel)','ninety minutes','two evenings'];
@@ -144,7 +147,7 @@ function rng(seed){return () => {seed = seed + 0x6D2B79F5 | 0; let t = Math.imul
 function make(seed){
   const r = rng(seed), pick = a => a[Math.floor(r() * a.length)];
   // One draw from a grown list: the added entries sit in the top slice of each existing entry's share.
-  const draw = L => { if (Array.isArray(L)) return pick(L); const u = r(), n = L.base.length, a = L.added.length, i = Math.floor(u * n), f = u * n - i, s = a / (n + a); return f > 1 - s ? L.added[Math.min(a - 1, Math.floor((f - 1 + s) / s * a))] : L.base[i]; };
+  const draw = L => { if (Array.isArray(L)) return pick(L); const u = r(), n = L.base.length, a = L.added.length, i = Math.floor(u * n), f = u * n - i, s = a / (n + a); if (f > 1 - s) return L.added[Math.min(a - 1, Math.floor((f - 1 + s) / s * a))]; return L.dropped && L.dropped.includes(L.base[i]) ? L.added[Math.min(a - 1, Math.floor(f / (1 - s) * a))] : L.base[i]; };
   let flagged = false;
   const named = [], black = new Set(); // black: the character the title calls Black or Afro-Caribbean
   let pastry = false, deepest = 0, watching = false;
@@ -187,7 +190,7 @@ function make(seed){
   let roll = null;
   if (watching) {
     const people = cast.filter(([role]) => role !== 'Guest starring'), gags = GAGS.slice(), lines = [];
-    const gfill = g => g.replace(/\{(\w+)\}/g, (_, k) => k === 'role' ? pick(people)[0] : k === 'actor' ? pick(people)[1] : gfill(pick(GAG_LISTS[k])));
+    const gfill = g => g.replace(/\{(\w+)\}/g, (_, k) => k === 'role' ? pick(people)[0] : k === 'actor' ? pick(people)[1] : gfill(draw(GAG_LISTS[k])));
     for (let i = 0; i < 3; i++) lines.push(gfill(gags.splice(Math.floor(r() * gags.length), 1)[0]));
     const year = +c.slice(c.lastIndexOf(', ') + 2), region = c.slice(0, c.lastIndexOf(', '));
     const roman = [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].reduce(([out, n], [v, l]) => { while (n >= v) { out += l; n -= v; } return [out, n]; }, ['', year])[0];
