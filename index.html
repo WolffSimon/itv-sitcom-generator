@@ -98,6 +98,7 @@ const RABBI = 1/13; // 'The Rabbi' takes the top thirteenth of every ending's dr
 const REGIONS = ['Southern','Anglia','ATV','LWT','Thames','Yorkshire','Rutland Weekend Television'];
 const AIRLINES = ['Oman Air','El Al','Qantas','Loganair','Hinterland Aviation','Derek’s Mate’s Rental Cessna'];
 const PLACES = ['on ITV+','on Pluto','on MicMac','on BritBox','on Granada+','on LWT+','on selected flights on {airline}','as a bootleg DVD at Crich Car Boot'];
+const DROPPED = ['on MicMac']; // dropped 26 December; kept in the list so that cards which never drew it keep their places
 const NEST = 0.2;      // chance that the ending is another whole programme
 const NEXT_GEN = 0.14; // chance of ": The Next Generation", at every level
 const MID_SEQUELS = [' 2000', ' 2050']; // moderate sequels
@@ -161,9 +162,11 @@ function make(seed){
     return `Oh ${name}, I Didn’t Know You Were ${end}${sequel(r())}`;
   };
   const place = p => p.replace('{airline}', () => pick(AIRLINES));
-  const t = title(0), c = credit(), a = pick(PLACES);
+  // A dropped place hands its draw on to the places still in the list, so other cards are untouched.
+  const pickPlace = list => { const u = r(), i = Math.floor(u * list.length); if (!DROPPED.includes(list[i])) return list[i]; const rest = list.filter(p => !DROPPED.includes(p)); return rest[Math.min(rest.length - 1, Math.floor((u * list.length - i) * rest.length))]; };
+  const t = title(0), c = credit(), a = pickPlace(PLACES);
   let where = place(a);
-  if (r() < TWO_PLACES) where += ' and ' + place(pick(PLACES.filter(p => p !== a)));
+  if (r() < TWO_PLACES) where += ' and ' + place(pickPlace(PLACES.filter(p => p !== a)));
   const card = pick(CARDS);
   const fill = s => s.replace(/\{(\w+)\}/g, (_, k) => draw(LISTS[k]));
   const sponsorPick = () => { const u = r(), i = Math.floor(u * SPONSORS.length), f = u * SPONSORS.length - i; return f > 1 - LEARNERA ? 'Learn {process} on Learnera.' : f > 1 - LEARNERA - BRANDED ? pick(BRANDS) : f > 1 - LEARNERA - BRANDED - BULSARA ? 'Accused of {crime}? Call Bulsara & May NOW.' : f > 1 - LEARNERA - BRANDED - BULSARA - GILMOUR ? NOTICE : SPONSORS[i]; };
