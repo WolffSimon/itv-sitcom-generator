@@ -23,12 +23,14 @@ h1{font:400 clamp(30px,6vw,42px)/1.05 Caprasimo,"Cooper Black",Georgia,serif;mar
 .set{background:linear-gradient(#8a4a20,#5f2e12);border-radius:20px;padding:clamp(12px,3vw,22px);box-shadow:inset 0 3px 0 #b36a34,inset 0 -6px 0 #43200c,0 12px 0 -2px rgba(43,18,8,.35)}
 .tube{background:#17120f;border-radius:26px;padding:clamp(8px,2vw,14px)}
 .screen{height:clamp(290px,56vw,400px);border-radius:28px/24px;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden;background:var(--c,#7a2e5d);color:var(--t,#ffd65c);box-shadow:inset 0 0 50px rgba(0,0,0,.4)}
+.screen{position:relative}
 .screen p{margin:0;width:100%;text-align:center;text-wrap:balance;font:400 44px/1.12 Caprasimo,"Cooper Black",Georgia,serif;text-shadow:0 2px 0 rgba(0,0,0,.4)}
 .panel{display:flex;gap:14px;align-items:center;padding:14px 6px 0}
 .panel i{width:30px;height:30px;border-radius:50%;background:linear-gradient(90deg,transparent 45%,#3a2a1e 45% 55%,transparent 55%),#d9c7a3;flex:none}
 .panel b{flex:1;height:26px;background:repeating-linear-gradient(90deg,#3a1a0a 0 4px,transparent 4px 9px)}
 .info{margin:26px 0 20px;min-height:136px}
 .info p{margin:0}
+.info [hidden]{display:none!important}
 #credit{font-weight:600;font-size:20px}
 #cast{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 14px;margin:8px 0 12px;font-size:16px}
 #cast dt{font-weight:600}
@@ -41,6 +43,14 @@ button{min-height:48px;padding:0 20px;border:2px solid var(--ink);border-radius:
 button:disabled{opacity:.45;cursor:default}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 footer{margin-top:28px;font-size:14px}
+.roll{position:absolute;left:0;right:0;top:100%;padding:0 22px;text-align:center;animation:roll var(--dur,40s) linear infinite}
+@keyframes roll{to{transform:translateY(calc(-1 * var(--dist,900px)))}}
+.screen .roll p{margin:0 0 16px;font:600 19px/1.3 "Libre Franklin",Arial,sans-serif;text-shadow:0 1px 0 rgba(0,0,0,.4);text-wrap:balance}
+.screen .roll p span{display:block;font-weight:400;font-size:16px}
+.screen .roll .yhbw{font:400 32px/1.1 Caprasimo,"Cooper Black",Georgia,serif;margin-bottom:8px}
+.screen .roll .rt{font:400 19px/1.2 Caprasimo,"Cooper Black",Georgia,serif;margin-bottom:28px}
+.screen .roll .gap{margin-top:30px}
+@media (prefers-reduced-motion:reduce){.screen.watching{display:block;overflow:auto}.roll{position:static;padding:4px 6px}}
 </style>
 <div class="set">
   <div class="tube"><div class="screen" id="screen"><p id="title" aria-live="polite"></p></div></div>
@@ -64,6 +74,24 @@ const WARRINGTON = 1/12; // Don Warrington takes the top twelfth of every actor'
 const ENDINGS = ['Black','Afro-Caribbean','The Vicar','My Husband','Dead','In','Upstairs','Welsh','Mr Pastry','Miriam Karlin','The Foreman','Also {name}'];
 const ASTABLE = 1/100; // the whole title is Mr Astable's, from the top hundredth of every name's first draw (from 25 December)
 const ASTABLE_TITLE = 'Oh Mr Astable, I Didn’t Know You Could Be Used As An Analogue To Digital Converter';
+// You Have Been Watching (from 26 December): the next twentieth of the first name draw rolls the programme's end credits in place of its title card.
+// The programme is the same one the card would otherwise show; the gags are drawn after everything else.
+const WATCHING = 1/20;
+const GAGS = ['{role} will return in {bond}.','{role}’s {garment} by {outfitter}.','Recorded before an audience of {number} {audience}.','The producers wish to thank {thanked} for their {favour}.','{role} appeared by kind permission of {permitter}.','No {animals} were harmed in the making of this programme, {exception}.','Any resemblance to persons living or dead is {resemblance}.','Theme tune {theme}.'];
+const GAG_LISTS = {
+  bond: ['Dr. No','From Russia with Love','Goldfinger','Thunderball','You Only Live Twice','On Her Majesty’s Secret Service','Diamonds Are Forever','Live and Let Die','The Man with the Golden Gun','The Spy Who Loved Me','Moonraker','For Your Eyes Only','Octopussy','A View to a Kill','The Living Daylights','Licence to Kill'],
+  garment: ['moustache','cardigan','toupée','cravat','safari suit','tank top','sideburns','balaclava','orthopaedic shoes','monocle','string vest','kipper tie'],
+  outfitter: ['the Ministry of Supply','British Rail Lost Property, Baker Street','the Milk Marketing Board','the Royal Mint','Rutland County Council','the Crown Agents','the Forestry Commission','the National Coal Board','the Egg Marketing Board','the Trustee Savings Bank'],
+  number: ['two','eleven','forty-three','a hundred and twelve','nine hundred'],
+  audience: ['retired actuaries','Rotarians','trainee hovercraft pilots','Esperantists','Belgian lorry drivers','off-duty traffic wardens','Morris men','members of the Ramblers’ Association','lapsed Freemasons','Albanian trade delegates'],
+  thanked: ['the Office of Fair Trading','the Hovercraft Development Board','the Central Electricity Generating Board','the people of Rutland','the Kingdom of Tonga','the Ministry of Defence (Procurement Executive)','the Port of London Authority','the Grand Duchy of Luxembourg','the White Fish Authority','the Trustees of the British Museum'],
+  favour: ['help','patience','forbearance','discretion','silence','assistance in the matter of the goat','loan of a hovercraft'],
+  permitter: ['the Lord Chamberlain','the Inland Revenue','Her Majesty’s Prison Service','the Bishop of Bath and Wells','the Jockey Club','the Royal Society for the Prevention of Accidents','the Hovercraft Development Board'],
+  animals: ['badgers','ferrets','goats','budgerigars','tortoises','Shetland ponies','carp','owls'],
+  exception: ['except emotionally','except in the Christmas special','except during the outside broadcast','except the one in the opening titles'],
+  resemblance: ['purely coincidental','deeply regretted','the subject of ongoing litigation','entirely the fault of Mr Hofstadter','inevitable'],
+  theme: ['whistled by the cast','played on the Stylophone by Mr Astable','performed by the Band of the Royal Corps of Signals','hummed by {actor}','by Rimsky-Korsakov, without his permission']
+};
 const RABBI = 1/13; // 'The Rabbi' takes the top thirteenth of every ending's draw, so older links keep their endings
 const REGIONS = ['Southern','Anglia','ATV','LWT','Thames','Yorkshire','Rutland Weekend Television'];
 const AIRLINES = ['Oman Air','El Al','Qantas','Loganair','Hinterland Aviation','Derek’s Mate’s Rental Cessna'];
@@ -114,7 +142,7 @@ function make(seed){
   const draw = L => { if (Array.isArray(L)) return pick(L); const u = r(), n = L.base.length, a = L.added.length, i = Math.floor(u * n), f = u * n - i, s = a / (n + a); return f > 1 - s ? L.added[Math.min(a - 1, Math.floor((f - 1 + s) / s * a))] : L.base[i]; };
   let flagged = false;
   const named = [], black = new Set(); // black: the character the title calls Black or Afro-Caribbean
-  let pastry = false, deepest = 0;
+  let pastry = false, deepest = 0, watching = false;
   // One draw decides the sequel: The Next Generation from the bottom of the range, then the moderate ones, and the rare ones from the very top.
   const sequel = u => u < NEXT_GEN ? ': The Next Generation'
     : u < NEXT_GEN + MID * MID_SEQUELS.length ? MID_SEQUELS[Math.floor((u - NEXT_GEN) / MID)]
@@ -123,6 +151,7 @@ function make(seed){
   const title = depth => {
     const u0 = r(), i0 = Math.floor(u0 * NAMES.length);
     if (depth === 0 && u0 * NAMES.length - i0 > 1 - ASTABLE) { named.push('Mr Astable'); return ASTABLE_TITLE; }
+    if (depth === 0 && u0 * NAMES.length - i0 > 1 - ASTABLE - WATCHING) watching = true;
     const name = NAMES[i0]; named.push(name); if (depth > deepest) deepest = depth;
     let end;
     if (r() < NEST && depth < 40) end = title(depth + 1) + (r() < CREDITED ? ` (${credit()})` : '');
@@ -145,19 +174,41 @@ function make(seed){
   const cast = roles.map(role => [role, actor(role)]);
   if (pastry) cast.splice(nNamed, 0, ['Mr Pastry', 'Richard Hearn']); // Richard Hearn always plays Mr Pastry
   if (deepest >= 2) cast.push(['Guest starring', 'Mr Hofstadter as Mr Hofstadter']); // three programmes deep or more (from 24 December)
-  return {title: t, credit: c, warning, card, sponsor, cast, avail: `Now available ${where}.`};
+  // The end credits, for one card in twenty: drawn after everything above, so nothing else about the programme changes.
+  let roll = null;
+  if (watching) {
+    const people = cast.filter(([role]) => role !== 'Guest starring'), gags = GAGS.slice(), lines = [];
+    const gfill = g => g.replace(/\{(\w+)\}/g, (_, k) => k === 'role' ? pick(people)[0] : k === 'actor' ? pick(people)[1] : gfill(pick(GAG_LISTS[k])));
+    for (let i = 0; i < 3; i++) lines.push(gfill(gags.splice(Math.floor(r() * gags.length), 1)[0]));
+    const year = +c.slice(c.lastIndexOf(', ') + 2), region = c.slice(0, c.lastIndexOf(', '));
+    const roman = [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].reduce(([out, n], [v, l]) => { while (n >= v) { out += l; n -= v; } return [out, n]; }, ['', year])[0];
+    roll = {gags: lines, next: title(0), copyright: `© ${region} ${roman}`, warning: warning ? 'This programme contained language and attitudes of the time.' : ''};
+  }
+  return {title: t, credit: c, warning, card, sponsor, cast, avail: `Now available ${where}.`, roll};
 }
 
 const $ = id => document.getElementById(id), past = [];
 let seed, now;
 function fit(){
-  const p = $('title'), s = $('screen');
+  const p = $('title'), s = $('screen'), rl = s.querySelector('.roll');
+  if (rl) { const dist = rl.offsetHeight + s.clientHeight; rl.style.setProperty('--dist', dist + 'px'); rl.style.setProperty('--dur', (dist / 40) + 's'); return; }
   let size = Math.min(50, s.clientWidth / 9);
   do p.style.fontSize = size + 'px'; while ((p.offsetHeight > s.clientHeight - 36 || p.scrollWidth > p.clientWidth) && (size -= 1) > 8);
 }
 function show(n){
   seed = n; now = make(n);
   $('title').textContent = now.title; $('credit').textContent = now.credit;
+  $('screen').querySelector('.roll')?.remove(); $('title').hidden = !!now.roll; $('screen').classList.toggle('watching', !!now.roll);
+  for (const id of ['cast','avail','warn']) $(id).hidden = !!now.roll;
+  if (now.roll) {
+    const rl = document.createElement('div'), line = (text, cls, sub) => { const p = document.createElement('p'); p.textContent = text; if (cls) p.className = cls; if (sub) { const s = document.createElement('span'); s.textContent = sub; p.append(s); } rl.append(p); };
+    rl.className = 'roll'; rl.setAttribute('role', 'region'); rl.setAttribute('aria-label', 'End credits');
+    line('You Have Been Watching', 'yhbw'); line(now.title, 'rt');
+    for (const [role, actor] of now.cast) role === 'Guest starring' ? line('Guest starring', '', actor) : line(actor, '', 'as ' + role);
+    now.roll.gags.forEach((g, i) => line(g, i ? '' : 'gap'));
+    line('Next week', 'gap', now.roll.next); line(now.avail); if (now.roll.warning) line(now.roll.warning); line(now.roll.copyright, 'gap');
+    $('screen').append(rl);
+  }
   $('cast').replaceChildren(...now.cast.flatMap(([role, actor]) => { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = role; dd.textContent = actor; return [dt, dd]; })); $('avail').textContent = now.avail; $('warn').textContent = now.warning; $('spons').textContent = now.sponsor; $('spons').hidden = !now.sponsor;
   $('screen').style.setProperty('--c', now.card[0]); $('screen').style.setProperty('--t', now.card[1]);
   $('back').disabled = !past.length; $('copy').textContent = 'Copy';
@@ -168,7 +219,7 @@ const fresh = () => Math.floor(Math.random() * 4294967296);
 $('next').addEventListener('click', () => { past.push(seed); show(fresh()); });
 $('back').addEventListener('click', () => { if (past.length) show(past.pop()); });
 $('copy').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText([`${now.title} (${now.credit}).`, 'Cast: ' + now.cast.map(([role, actor]) => role === 'Guest starring' ? 'guest starring ' + actor : `${role} (${actor})`).join(', ') + '.', `${now.avail} ${now.warning}`.trim(), now.sponsor].filter(Boolean).join('\n\n')); $('copy').textContent = 'Copied'; }
+  try { await navigator.clipboard.writeText(now.roll ? ['You Have Been Watching', `${now.title} (${now.credit}).`, now.cast.map(([role, actor]) => role === 'Guest starring' ? 'Guest starring ' + actor : `${actor} as ${role}`).join('\n'), now.roll.gags.join('\n'), 'Next week: ' + now.roll.next, [now.avail, now.roll.warning, now.roll.copyright].filter(Boolean).join('\n'), now.sponsor].filter(Boolean).join('\n\n') : [`${now.title} (${now.credit}).`, 'Cast: ' + now.cast.map(([role, actor]) => role === 'Guest starring' ? 'guest starring ' + actor : `${role} (${actor})`).join(', ') + '.', `${now.avail} ${now.warning}`.trim(), now.sponsor].filter(Boolean).join('\n\n')); $('copy').textContent = 'Copied'; }
   catch (e) { $('copy').textContent = 'Copy failed'; }
 });
 addEventListener('resize', fit);

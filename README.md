@@ -46,6 +46,8 @@ The cast is every character named in the title, plus one to three supporting cha
 
 About one card in a hundred is not one of these at all: it is *Oh Mr Astable, I Didn't Know You Could Be Used As An Analogue To Digital Converter*, with Mr Astable in the cast.
 
+About one card in twenty rolls its programme's end credits instead: a *You Have Been Watching* scroll, with the cast as actor and role, three gags from their own slots (Bond films to return in, costumes and who supplied them, studio audiences, thanks, kind permissions, animals harmed or not, resemblances, theme tunes), next week's programme, and the copyright in Roman numerals. It is the same programme the title card would have shown. Under reduced motion the credits sit still and can be scrolled by hand.
+
 The sponsors are:
 - Innes and Stanshall, with an instrument ("Because Credit Default Swaps don't have to be taxing.")
 - Buckingham, Nicks and Partners, with an instrument ("Thinking of getting into Tontines? Talk to Buckingham, Nicks and Partners.")
@@ -60,7 +62,7 @@ The sponsors are:
 
 Everything the generator can say is in the lists at the top of the script in `index.html`, under "The grammar". Add to a list and the new entry can turn up at once.
 
-One thing to know: a card's code fixes a sequence of random numbers, not a choice. If a list gets longer, the same number can land on a different entry, so some old links will show something different. Two things avoid this. "The Rabbi", Mr Astable, Don Warrington, the newer sponsors, the doctorates, the newer candidates and Farnborough, Iowa each take a slice from the top of every existing entry's share, so only the cards that land in that slice change. (A card that lands on the Gilmour & Waters notice also gets a new warning and cast, because the notice uses fewer random numbers than the line it replaces.) The cast is drawn after everything else, so adding actors never changes a title.
+One thing to know: a card's code fixes a sequence of random numbers, not a choice. If a list gets longer, the same number can land on a different entry, so some old links will show something different. Two things avoid this. "The Rabbi", Mr Astable, the end credits, Don Warrington, the newer sponsors, the doctorates, the newer candidates and Farnborough, Iowa each take a slice from the top of every existing entry's share, so only the cards that land in that slice change. (A card that lands on the Gilmour & Waters notice also gets a new warning and cast, because the notice uses fewer random numbers than the line it replaces.) The cast is drawn after everything else, so adding actors never changes a title.
 
 ## Licence
 
