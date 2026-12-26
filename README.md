@@ -12,7 +12,7 @@ Title cards for British sitcoms of 1966 to 1989 that were never made.
 > Earn your EdD in ninety minutes at Jeremy Thorpe\* University, Curitiba.
 > \*Not the famous one
 
-That is card `#p2k`. Every card is put together at random from a recursive grammar. The programmes and the universities are made up. The cast lists name real actors, and the sponsor lines name real politicians, places, chemical reactions and old British brands, purely as jokes. Gilmour & Waters LLP, Bulsara & May and Buckingham, Nicks and Partners are invented firms. None of them sponsored anything here. This project has nothing to do with ITV.
+That is card `#p2k`. Every card is put together at random from a recursive grammar. The programmes and the universities are made up. The cast lists name real actors, and the sponsor lines name real politicians, places, chemical reactions and old British brands, purely as jokes. Gilmour & Waters LLP, Bulsara & May, Buckingham, Nicks and Partners, Amodei and Amodei and Huang and Co. are invented firms. None of them sponsored anything here. This project has nothing to do with ITV.
 
 ## Running it
 
@@ -46,7 +46,7 @@ The cast is every character named in the title, plus one to three supporting cha
 
 About one card in a hundred is not one of these at all: it is *Oh Mr Astable, I Didn't Know You Could Be Used As An Analogue To Digital Converter*, with Mr Astable in the cast.
 
-About one card in twenty rolls its programme's end credits instead: a *You Have Been Watching* scroll, with the cast as actor and role, three gags from their own slots (Bond films to return in, costumes and who supplied them, studio audiences, thanks, kind permissions, animals harmed or not, resemblances, theme tunes), next week's programme, and the copyright in Roman numerals. It is the same programme the title card would have shown. Under reduced motion the credits sit still and can be scrolled by hand.
+About one card in twenty rolls its programme's end credits instead: a *You Have Been Watching* scroll, with the cast as actor and role, three gags from their own slots (Bond films to return in, costumes and who supplied them, studio audiences, thanks, kind permissions, animals harmed or not, resemblances, theme tunes), next week's programme, the copyright in Roman numerals, and a sponsor: half the time the card's own, otherwise Amodei and Amodei or Huang and Co. It is the same programme the title card would have shown. Under reduced motion the credits sit still and can be scrolled by hand.
 
 The sponsors are:
 - Innes and Stanshall, with an instrument ("Because Credit Default Swaps don't have to be taxing.")

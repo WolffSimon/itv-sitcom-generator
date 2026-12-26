@@ -77,6 +77,8 @@ const ASTABLE_TITLE = 'Oh Mr Astable, I Didn’t Know You Could Be Used As An An
 // You Have Been Watching (from 26 December): the next twentieth of the first name draw rolls the programme's end credits in place of its title card.
 // The programme is the same one the card would otherwise show; the gags are drawn after everything else.
 const WATCHING = 1/20;
+// The end credits' own sponsors (from 26 December): half the rolls keep the card's sponsor, a quarter each go to these.
+const ROLL_SPONSORS = ['Accused of violating bio security, finding zero day exploits and repeating song lyrics? Call Amodei and Amodei NOW!','Sponsored by Huang and Co. We hope it’s chips!'];
 const GAGS = ['{role} will return in {bond}.','{role}’s {garment} by {outfitter}.','Recorded before an audience of {number} {audience}.','The producers wish to thank {thanked} for their {favour}.','{role} appeared by kind permission of {permitter}.','No {animals} were harmed in the making of this programme, {exception}.','Any resemblance to persons living or dead is {resemblance}.','Theme tune {theme}.'];
 const GAG_LISTS = {
   bond: ['Dr. No','From Russia with Love','Goldfinger','Terror of the Autons','You Only Live Twice','The Brain of Morbius','City of Death','Live and Let Die','The Man with the Golden Gun','The Spy Who Loved Me','Moonraker','I, CLAVDIVS','Octopussy','A View to a Kill','The Living Daylights','Blue Mountains'], // Bond films, and five that are not (from 26 December)
@@ -183,6 +185,7 @@ function make(seed){
     const year = +c.slice(c.lastIndexOf(', ') + 2), region = c.slice(0, c.lastIndexOf(', '));
     const roman = [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].reduce(([out, n], [v, l]) => { while (n >= v) { out += l; n -= v; } return [out, n]; }, ['', year])[0];
     roll = {gags: lines, next: title(0), copyright: `© ${region} ${roman}`, warning: warning ? 'This programme contained language and attitudes of the time.' : ''};
+    const us = r(); roll.sponsor = us < 1/2 ? sponsor : ROLL_SPONSORS[Math.min(ROLL_SPONSORS.length - 1, Math.floor((us - 1/2) * 2 * ROLL_SPONSORS.length))];
   }
   return {title: t, credit: c, warning, card, sponsor, cast, avail: `Now available ${where}.`, roll};
 }
@@ -207,9 +210,10 @@ function show(n){
     for (const [role, actor] of now.cast) role === 'Guest starring' ? line('Guest starring', '', actor) : line(actor, '', 'as ' + role);
     now.roll.gags.forEach((g, i) => line(g, i ? '' : 'gap'));
     line('Next week', 'gap', now.roll.next); line(now.avail); if (now.roll.warning) line(now.roll.warning); line(now.roll.copyright, 'gap');
+    if (now.roll.sponsor) { const [first, ...more] = now.roll.sponsor.split('\n'); line(first, 'gap', more.join(' ') || undefined); }
     $('screen').append(rl);
   }
-  $('cast').replaceChildren(...now.cast.flatMap(([role, actor]) => { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = role; dd.textContent = actor; return [dt, dd]; })); $('avail').textContent = now.avail; $('warn').textContent = now.warning; $('spons').textContent = now.sponsor; $('spons').hidden = !now.sponsor;
+  $('cast').replaceChildren(...now.cast.flatMap(([role, actor]) => { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = role; dd.textContent = actor; return [dt, dd]; })); $('avail').textContent = now.avail; $('warn').textContent = now.warning; $('spons').textContent = now.sponsor; $('spons').hidden = !now.sponsor || !!now.roll;
   $('screen').style.setProperty('--c', now.card[0]); $('screen').style.setProperty('--t', now.card[1]);
   $('back').disabled = !past.length; $('copy').textContent = 'Copy';
   fit();
@@ -219,7 +223,7 @@ const fresh = () => Math.floor(Math.random() * 4294967296);
 $('next').addEventListener('click', () => { past.push(seed); show(fresh()); });
 $('back').addEventListener('click', () => { if (past.length) show(past.pop()); });
 $('copy').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(now.roll ? ['You Have Been Watching', `${now.title} (${now.credit}).`, now.cast.map(([role, actor]) => role === 'Guest starring' ? 'Guest starring ' + actor : `${actor} as ${role}`).join('\n'), now.roll.gags.join('\n'), 'Next week: ' + now.roll.next, [now.avail, now.roll.warning, now.roll.copyright].filter(Boolean).join('\n'), now.sponsor].filter(Boolean).join('\n\n') : [`${now.title} (${now.credit}).`, 'Cast: ' + now.cast.map(([role, actor]) => role === 'Guest starring' ? 'guest starring ' + actor : `${role} (${actor})`).join(', ') + '.', `${now.avail} ${now.warning}`.trim(), now.sponsor].filter(Boolean).join('\n\n')); $('copy').textContent = 'Copied'; }
+  try { await navigator.clipboard.writeText(now.roll ? ['You Have Been Watching', `${now.title} (${now.credit}).`, now.cast.map(([role, actor]) => role === 'Guest starring' ? 'Guest starring ' + actor : `${actor} as ${role}`).join('\n'), now.roll.gags.join('\n'), 'Next week: ' + now.roll.next, [now.avail, now.roll.warning, now.roll.copyright].filter(Boolean).join('\n'), now.roll.sponsor].filter(Boolean).join('\n\n') : [`${now.title} (${now.credit}).`, 'Cast: ' + now.cast.map(([role, actor]) => role === 'Guest starring' ? 'guest starring ' + actor : `${role} (${actor})`).join(', ') + '.', `${now.avail} ${now.warning}`.trim(), now.sponsor].filter(Boolean).join('\n\n')); $('copy').textContent = 'Copied'; }
   catch (e) { $('copy').textContent = 'Copy failed'; }
 });
 addEventListener('resize', fit);
