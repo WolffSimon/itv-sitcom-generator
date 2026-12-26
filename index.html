@@ -110,6 +110,8 @@ const TWO_PLACES = 0.35;
 const SPONSOR = 1;     // every card is sponsored (from 23 December; 1 in 3 before, 1 in 8 until 22 December)
 const SPONSORS = ['Sponsored by Innes and Stanshall. Because {instrument} don’t have to be taxing.','Sponsored by Innes and Stanshall. Because {instrument} don’t have to be taxing.','Sponsored by Northex Defence Dynamics.','Thinking of getting into {instrument}? Talk to Buckingham, Nicks and Partners.','Thinking of getting into {instrument}? Talk to Buckingham, Nicks and Partners.','Earn your {award} in {period} at {candidate}* University, {city}.{accredited}\n*Not the famous one','Earn your {award} in {period} at {candidate}* University, {city}.{accredited}\n*Not the famous one'];
 const INSTRUMENTS = ['Tontines','Viatical Settlements','Death Spiral Convertibles','Credit Default Swaps','Bearer Bonds','Floating Charges','Export Credit Guarantees','Synthetic Collateralised Debt Obligations','Rug Pulls'];
+const MORE_INSTRUMENTS = ['Altcoins','Meme Coins','the Shell Game','Fraud']; // his, 26 December: grown into the list below, so older links keep their instruments
+const SINGULAR = ['the Shell Game','Fraud']; // these take “doesn’t”
 // The university sponsor: a level 7 qualification, a doctorate or an unlikely civic dignity, a preposterously short time, an unsuccessful candidate, a tier 2 city in a middle-income country.
 // grow(list, added): the added entries take a slice from the top of every existing entry's share, so older links keep what they drew. Put the newest addition first.
 const grow = (base, added) => ({base, added});
@@ -130,7 +132,7 @@ const NOTICE = 'Gilmour & Waters LLP would like it to be known that Mr Waters is
 const CRIMES = ['simony','bigamy','barratry','champerty','embracery','affray','misprision of treason','praemunire','witchcraft','fraudulent mediumship','furious driving','making a slide upon ice','flying a kite to the annoyance of the inhabitants','beating a carpet in the street','handling salmon in suspicious circumstances','being drunk in charge of a cow','wearing armour in Parliament','being a common scold','regrating','pretending to be a laird'];
 const BRANDS = ['Sponsored by Birds Eye Potato Waffles. They’re waffly versatile!','Sponsored by Birds Eye Grillsteaks. We hope it’s chips!','Sponsored by Cookeen. Give us a little lift with Cookeen!','Sponsored by Cadbury’s Smash.'];
 const PROCESSES = ['the Horner–Wadsworth–Emmons olefination','the Buchwald–Hartwig amination','the Suzuki–Miyaura cross-coupling','the Meerwein–Ponndorf–Verley reduction','the Hofmann–Löffler–Freytag reaction','the Corey–Bakshi–Shibata reduction','the Morita–Baylis–Hillman reaction','the Nozaki–Hiyama–Kishi coupling','the Vilsmeier–Haack formylation','the Bischler–Napieralski cyclisation','the Mukaiyama aldol addition','the Sharpless asymmetric dihydroxylation','the Baeyer–Villiger oxidation','the Wolff–Kishner reduction','the Paal–Knorr pyrrole synthesis','the Ireland–Claisen rearrangement','the Arndt–Eistert homologation','the Dess–Martin periodinane oxidation','the Hantzsch dihydropyridine synthesis','the Knoevenagel condensation']; // named reactions of organic synthesis
-const LISTS = {instrument: INSTRUMENTS, award: AWARDS, period: PERIODS, candidate: CANDIDATES, city: CITIES, accredited: ACCREDITED, county: COUNTIES, process: PROCESSES, crime: CRIMES};
+const LISTS = {instrument: grow(INSTRUMENTS, MORE_INSTRUMENTS), award: AWARDS, period: PERIODS, candidate: CANDIDATES, city: CITIES, accredited: ACCREDITED, county: COUNTIES, process: PROCESSES, crime: CRIMES};
 const WARNED = 0.35;   // chance of a content warning
 const WARNING = 'Contains language and attitudes of the time.';
 const WARN_ALWAYS = ['Black','Afro-Caribbean']; // these endings always carry the warning
@@ -171,7 +173,8 @@ function make(seed){
   const card = pick(CARDS);
   const fill = s => s.replace(/\{(\w+)\}/g, (_, k) => draw(LISTS[k]));
   const sponsorPick = () => { const u = r(), i = Math.floor(u * SPONSORS.length), f = u * SPONSORS.length - i; return f > 1 - LEARNERA ? 'Learn {process} on Learnera.' : f > 1 - LEARNERA - BRANDED ? pick(BRANDS) : f > 1 - LEARNERA - BRANDED - BULSARA ? 'Accused of {crime}? Call Bulsara & May NOW.' : f > 1 - LEARNERA - BRANDED - BULSARA - GILMOUR ? NOTICE : SPONSORS[i]; };
-  const sponsor = r() < SPONSOR ? fill(fill(sponsorPick())) : '';
+  const agree = s => SINGULAR.reduce((t, w) => t.replace(w + ' don’t', w + ' doesn’t'), s);
+  const sponsor = r() < SPONSOR ? agree(fill(fill(sponsorPick()))) : '';
   const warning = (r() < WARNED || flagged) ? WARNING : '';
   // The cast is drawn last, so every older link keeps its title, credit, places, sponsor and warning.
   const roles = [...new Set(named)], nNamed = roles.length, extra = SUPPORTING.slice(), k = 1 + Math.floor(r() * 3);
