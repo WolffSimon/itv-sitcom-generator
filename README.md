@@ -4,14 +4,14 @@ Title cards for British sitcoms of 1966 to 1989 that were never made.
 
 The page carries one line under its heading: "Remember those 1970s ITV sitcoms where the whole joke was that the neighbour was a particular race? Probably not unless you're over 50, and mercifully, most of them are no longer broadcast."
 
-> **Oh Mr Pelmet, I Didn't Know You Were A Freemason**
+> **Oh Mr Pelmet, I Didn't Know You Were The Charwoman**
 > Southern, 1983
 >
-> Mr Pelmet: Tom Courtenay · Mr Blenkinsop: Richard Hearn
+> Mr Pelmet: Tom Courtenay · Mr Blenkinsop: Tony Booth
 >
 > Now available as a bootleg DVD at Crich Car Boot. *Contains language and attitudes of the time.*
 >
-> Earn your EdD in ninety minutes at Jeremy Thorpe\* University, Curitiba.
+> Earn your EdD in ninety minutes at Jeremy Thorpe\* University, Sunny Beach.
 > \*Not the famous one
 
 That is card `#p2k`. Every card is put together at random from a recursive grammar. The programmes and the universities are made up. The cast lists name real actors, and the sponsor lines name real politicians, places, chemical reactions and old British brands, purely as jokes. Gilmour & Waters LLP, Bulsara & May, Buckingham, Nicks and Partners, Amodei and Amodei, Huang and Co. and Altman & Sons Fine Menswear are invented firms. None of them sponsored anything here. This project has nothing to do with ITV.
@@ -40,11 +40,12 @@ A title is "Oh {name}, I Didn't Know You Were {ending}". The ending can be anoth
 | " 2000" or " 2050" | 3% each, at every level |
 | ": Deep Space Nine" or " DSV" | 1 in 400 each, at every level |
 | The ending is "The Rabbi" | 1 in 13 |
+| The ending is "On The Council", "The Charwoman", "Still Here" or "The Shop Steward" | 1 in 17 each, as likely as every other ending but The Rabbi |
 | A second place to watch it | about 1 in 3 |
 | A sponsor | every card |
 | A content warning | about 1 in 3, and always with the "Black" and "Afro-Caribbean" endings |
 
-The cast is every character named in the title, plus one to three supporting characters, each played by an actor picked at random. Actors can play more than one part. Whenever a title ends in "Mr Pastry", Richard Hearn plays Mr Pastry. Whenever programmes are nested three deep or more, the card ends its cast with "Guest starring Mr Hofstadter as Mr Hofstadter". The company also includes Thora Hird, Jean Alexander, Tony Booth, Warren Mitchell, Rudolph Walker and Don Warrington. Neither Rudolph Walker nor Don Warrington is ever cast as the character the title calls Black or Afro-Caribbean. When a card's region is Border or Grampian, one surname on the card gets a Mc, and Gudrun Ure is in the cast.
+The cast is every character named in the title, plus one to three supporting characters, each played by an actor picked at random. Actors can play more than one part. Whenever a title ends in "Mr Pastry", Richard Hearne plays Mr Pastry. Whenever programmes are nested three deep or more, the card ends its cast with "Guest starring Mr Hofstadter as Mr Hofstadter". The company also includes Thora Hird, Jean Alexander, Tony Booth, Warren Mitchell, Rudolph Walker and Don Warrington. Neither Rudolph Walker nor Don Warrington is ever cast as the character the title calls Black or Afro-Caribbean. When a card's region is Border or Grampian, one surname on the card gets a Mc, and Gudrun Ure is in the cast.
 
 Whenever a programme on the card is a 2000 or 2050 instalment, the cast includes a Robo-Charwoman, played by an actor picked at random like everyone else.
 

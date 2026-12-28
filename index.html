@@ -78,11 +78,12 @@ footer{margin-top:20px;font-size:14px}
 // ---- The grammar. Edit these lists freely. ----
 const NAMES = ['Mr Bastable','Mr Bletherwick','Mr Undergang','Mr Spoonable','Mr Pelmet','Mr Ofsted','Mr Honecker','Mr Khrushchev','Mr Frostrum','Mr Cremaster','Mr Spondex'];
 const SUPPORTING = ['Mr Blenkinsop','Ms Fozzet','Dr Zizek','Mrs Mandelbrot','Nurse Bisto','Charwoman']; // one to three of these join the characters named in the title
-const ACTORS = ['Leonard Rossiter','Miriam Karlin','Richard Hearn','John Bluthal','Liz Smith','Una Stubbs','Alfie Bass','Vasily Kuznetsov','Robert Lindsay','Tom Courtenay','Julie Christie'];
+const ACTORS = ['Leonard Rossiter','Miriam Karlin','Richard Hearne','John Bluthal','Liz Smith','Una Stubbs','Alfie Bass','Vasily Kuznetsov','Robert Lindsay','Tom Courtenay','Julie Christie'];
 const MORE_ACTORS = ['Thora Hird','Jean Alexander','Tony Booth','Warren Mitchell','Rudolph Walker']; // his, 28 December
 const NOT_BLACK = ['Rudolph Walker']; // like Don Warrington, never cast as a character the title calls Black or Afro-Caribbean
 const WARRINGTON = 1/12; // Don Warrington takes the top twelfth of every actor's draw (from 24 December), but is never cast as a character the title calls Black or Afro-Caribbean
 const ENDINGS = ['Black','Afro-Caribbean','The Vicar','My Husband','Dead','In','Upstairs','Welsh','Mr Pastry','Miriam Karlin','A Freemason','Also {name}'];
+const MORE_ENDINGS = ['On The Council','The Charwoman','Still Here','The Shop Steward']; // his, 28 December: they take the slice of each ending's draw just below The Rabbi's, so every ending but The Rabbi is equally likely
 const ASTABLE = 1/100; // the whole title is Mr Astable's, from the top hundredth of every name's first draw (from 25 December)
 const ASTABLE_TITLE = 'Oh Mr Astable, I Didn’t Know You Could Be Used As An Analogue To Digital Converter';
 // You Have Been Watching (from 26 December): the next twentieth of the first name draw rolls the programme's end credits in place of its title card.
@@ -180,7 +181,7 @@ function make(seed){
     const name = NAMES[i0]; named.push(name); if (depth > deepest) deepest = depth;
     let end;
     if (r() < NEST && depth < 40) end = title(depth + 1) + (r() < CREDITED ? ` (${credit()})` : '');
-    else { const u = r(), i = Math.floor(u * ENDINGS.length), f = u * ENDINGS.length - i; end = (f > 1 - RABBI ? 'The Rabbi' : ENDINGS[i]).replace('{name}', () => { const n = pick(NAMES); named.push(n); return n; }); if (WARN_ALWAYS.includes(end)) { flagged = true; black.add(name); } if (end === 'Mr Pastry') pastry = true; }
+    else { const u = r(), i = Math.floor(u * ENDINGS.length), f = u * ENDINGS.length - i; const sE = (1 - RABBI) * MORE_ENDINGS.length / (ENDINGS.length + MORE_ENDINGS.length), loE = 1 - RABBI - sE; end = (f > 1 - RABBI ? 'The Rabbi' : f > loE ? MORE_ENDINGS[Math.min(MORE_ENDINGS.length - 1, Math.floor((f - loE) / sE * MORE_ENDINGS.length))] : ENDINGS[i]).replace('{name}', () => { const n = pick(NAMES); named.push(n); return n; }); if (WARN_ALWAYS.includes(end)) { flagged = true; black.add(name); } if (end === 'Mr Pastry') pastry = true; }
     const sq = sequel(r()); if (MID_SEQUELS.includes(sq)) robo = true;
     return `Oh ${name}, I Didn’t Know You Were ${end}${sq}`;
   };
@@ -211,7 +212,7 @@ function make(seed){
     return NOT_BLACK.includes(a) && black.has(role) ? ACTORS[i] : a; };
   const cast = roles.map(role => [role, actor(role)]);
   if (roboShow) cast.push(['Robo-Charwoman', actor('Robo-Charwoman')]); // her actor is drawn here, so only the cards that have her change
-  if (pastry) cast.splice(nNamed, 0, ['Mr Pastry', 'Richard Hearn']); // Richard Hearn always plays Mr Pastry
+  if (pastry) cast.splice(nNamed, 0, ['Mr Pastry', 'Richard Hearne']); // Richard Hearne always plays Mr Pastry
   if (deepest >= 2) cast.push(['Guest starring', 'Mr Hofstadter as Mr Hofstadter']); // three programmes deep or more (from 24 December)
   // The end credits, for one card in four: drawn after everything above, so nothing else about the programme changes.
   let roll = null;
