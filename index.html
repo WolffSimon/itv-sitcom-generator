@@ -80,7 +80,7 @@ const ASTABLE = 1/100; // the whole title is Mr Astable's, from the top hundredt
 const ASTABLE_TITLE = 'Oh Mr Astable, I Didn’t Know You Could Be Used As An Analogue To Digital Converter';
 // You Have Been Watching (from 26 December): the next twentieth of the first name draw rolls the programme's end credits in place of its title card.
 // The programme is the same one the card would otherwise show; the gags are drawn after everything else.
-const WATCHING = 1/20;
+const WATCHING = 1/4; // his, 28 December: much more often (1 in 20 until then)
 // The end credits' own sponsors (from 26 December): half the rolls keep the card's sponsor, a quarter each go to these.
 const ROLL_SPONSORS = ['Accused of violating bio security, finding zero day exploits and repeating song lyrics? Call Amodei and Amodei NOW!','Sponsored by Huang and Co. We hope it’s chips!'];
 // The end credits have their own sponsors (from 26 December): the two firms above, and the board that accredits the university sponsor, disowning a university.
@@ -206,7 +206,7 @@ function make(seed){
   if (roboShow) cast.push(['Robo-Charwoman', actor('Robo-Charwoman')]); // her actor is drawn here, so only the cards that have her change
   if (pastry) cast.splice(nNamed, 0, ['Mr Pastry', 'Richard Hearn']); // Richard Hearn always plays Mr Pastry
   if (deepest >= 2) cast.push(['Guest starring', 'Mr Hofstadter as Mr Hofstadter']); // three programmes deep or more (from 24 December)
-  // The end credits, for one card in twenty: drawn after everything above, so nothing else about the programme changes.
+  // The end credits, for one card in four: drawn after everything above, so nothing else about the programme changes.
   let roll = null;
   if (watching) {
     const people = cast.filter(([role]) => role !== 'Guest starring'), gags = GAGS.slice(), lines = [];
