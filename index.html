@@ -12,13 +12,15 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Libre Franklin",Arial,sans-serif;overflow-x:clip}
 main{max-width:760px;margin:auto;padding:24px 16px 40px}
-h1{font:400 clamp(30px,6vw,42px)/1.05 Caprasimo,"Cooper Black",Georgia,serif;margin:0 0 18px}
+h1{font:400 clamp(30px,6vw,42px)/1.05 Caprasimo,"Cooper Black",Georgia,serif;margin:0 0 6px}
+.sub{margin:0 0 18px;max-width:62ch;font-size:16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
 <h1>ITV Sitcom Generator</h1>
+<p class="sub">Remember those 1970s ITV sitcoms where the whole joke was that the neighbour was a particular race? Probably not unless you’re over 50, and mercifully, most of them are no longer broadcast.</p>
 <style>
 .set{background:linear-gradient(#8a4a20,#5f2e12);border-radius:20px;padding:clamp(12px,3vw,22px);box-shadow:inset 0 3px 0 #b36a34,inset 0 -6px 0 #43200c,0 12px 0 -2px rgba(43,18,8,.35)}
 .tube{background:#17120f;border-radius:26px;padding:clamp(8px,2vw,14px)}
@@ -158,7 +160,7 @@ function make(seed){
   const draw = L => { if (Array.isArray(L)) return pick(L); const u = r(), n = L.base.length, a = L.added.length, i = Math.floor(u * n), f = u * n - i, s = a / (n + a); if (f > 1 - s) return L.added[Math.min(a - 1, Math.floor((f - 1 + s) / s * a))]; return L.dropped && L.dropped.includes(L.base[i]) ? L.added[Math.min(a - 1, Math.floor(f / (1 - s) * a))] : L.base[i]; };
   let flagged = false;
   const named = [], black = new Set(); // black: the character the title calls Black or Afro-Caribbean
-  let pastry = false, deepest = 0, watching = false;
+  let pastry = false, deepest = 0, watching = false, robo = false;
   // One draw decides the sequel: The Next Generation from the bottom of the range, then the moderate ones, and the rare ones from the very top.
   const sequel = u => u < NEXT_GEN ? ': The Next Generation'
     : u < NEXT_GEN + MID * MID_SEQUELS.length ? MID_SEQUELS[Math.floor((u - NEXT_GEN) / MID)]
@@ -172,13 +174,15 @@ function make(seed){
     let end;
     if (r() < NEST && depth < 40) end = title(depth + 1) + (r() < CREDITED ? ` (${credit()})` : '');
     else { const u = r(), i = Math.floor(u * ENDINGS.length), f = u * ENDINGS.length - i; end = (f > 1 - RABBI ? 'The Rabbi' : ENDINGS[i]).replace('{name}', () => { const n = pick(NAMES); named.push(n); return n; }); if (WARN_ALWAYS.includes(end)) { flagged = true; black.add(name); } if (end === 'Mr Pastry') pastry = true; }
-    return `Oh ${name}, I Didn’t Know You Were ${end}${sequel(r())}`;
+    const sq = sequel(r()); if (MID_SEQUELS.includes(sq)) robo = true;
+    return `Oh ${name}, I Didn’t Know You Were ${end}${sq}`;
   };
   const place = p => p.replace('{airline}', () => pick(AIRLINES));
   // A dropped place hands its draw on to a place that needs no further draw (and is not already on the card), and the second place is still drawn
   // from the list as it was, so only the dropped place's own cards change, and only in where they are available.
   const drawPlace = (list, avoid) => { const u = r(), i = Math.floor(u * list.length); if (!DROPPED.includes(list[i]) && list[i] !== avoid) return [list[i], list[i]]; const rest = list.filter(p => !DROPPED.includes(p) && !p.includes('{') && p !== avoid); return [list[i], rest[Math.min(rest.length - 1, Math.floor((u * list.length - i) * rest.length))]]; };
-  let t = title(0), c = credit(), [raw, a] = drawPlace(PLACES);
+  let t = title(0); const roboShow = robo; // his, 28 December: every 2000 or 2050 instalment on the card brings a Robo-Charwoman (next week's title doesn't count)
+  let c = credit(), [raw, a] = drawPlace(PLACES);
   let where = place(a);
   if (r() < TWO_PLACES) where += ' and ' + place(drawPlace(PLACES.filter(p => p !== raw), a)[1]);
   const card = pick(CARDS);
@@ -199,6 +203,7 @@ function make(seed){
     const a = MORE_ACTORS[Math.min(MORE_ACTORS.length - 1, Math.floor((f - lo) / s * MORE_ACTORS.length))];
     return NOT_BLACK.includes(a) && black.has(role) ? ACTORS[i] : a; };
   const cast = roles.map(role => [role, actor(role)]);
+  if (roboShow) cast.push(['Robo-Charwoman', actor('Robo-Charwoman')]); // her actor is drawn here, so only the cards that have her change
   if (pastry) cast.splice(nNamed, 0, ['Mr Pastry', 'Richard Hearn']); // Richard Hearn always plays Mr Pastry
   if (deepest >= 2) cast.push(['Guest starring', 'Mr Hofstadter as Mr Hofstadter']); // three programmes deep or more (from 24 December)
   // The end credits, for one card in twenty: drawn after everything above, so nothing else about the programme changes.

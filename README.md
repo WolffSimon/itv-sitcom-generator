@@ -2,6 +2,8 @@
 
 Title cards for British sitcoms of 1966 to 1989 that were never made.
 
+The page carries one line under its heading: "Remember those 1970s ITV sitcoms where the whole joke was that the neighbour was a particular race? Probably not unless you're over 50, and mercifully, most of them are no longer broadcast."
+
 > **Oh Mr Pelmet, I Didn't Know You Were A Freemason**
 > Southern, 1983
 >
@@ -43,6 +45,8 @@ A title is "Oh {name}, I Didn't Know You Were {ending}". The ending can be anoth
 | A content warning | about 1 in 3, and always with the "Black" and "Afro-Caribbean" endings |
 
 The cast is every character named in the title, plus one to three supporting characters, each played by an actor picked at random. Actors can play more than one part. Whenever a title ends in "Mr Pastry", Richard Hearn plays Mr Pastry. Whenever programmes are nested three deep or more, the card ends its cast with "Guest starring Mr Hofstadter as Mr Hofstadter". The company also includes Thora Hird, Jean Alexander, Tony Booth, Warren Mitchell, Rudolph Walker and Don Warrington. Neither Rudolph Walker nor Don Warrington is ever cast as the character the title calls Black or Afro-Caribbean. When a card's region is Border or Grampian, one surname on the card gets a Mc, and Gudrun Ure is in the cast.
+
+Whenever a programme on the card is a 2000 or 2050 instalment, the cast includes a Robo-Charwoman, played by an actor picked at random like everyone else.
 
 About one card in a hundred is not one of these at all: it is *Oh Mr Astable, I Didn't Know You Could Be Used As An Analogue To Digital Converter*, with Mr Astable in the cast.
 
