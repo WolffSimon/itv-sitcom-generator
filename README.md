@@ -42,7 +42,7 @@ A title is "Oh {name}, I Didn't Know You Were {ending}". The ending can be anoth
 | A sponsor | every card |
 | A content warning | about 1 in 3, and always with the "Black" and "Afro-Caribbean" endings |
 
-The cast is every character named in the title, plus one to three supporting characters, each played by an actor picked at random. Actors can play more than one part. Whenever a title ends in "Mr Pastry", Richard Hearn plays Mr Pastry. Whenever programmes are nested three deep or more, the card ends its cast with "Guest starring Mr Hofstadter as Mr Hofstadter". The company also includes Thora Hird, Jean Alexander, Tony Booth, Warren Mitchell, Rudolph Walker and Don Warrington. Neither Rudolph Walker nor Don Warrington is ever cast as the character the title calls Black or Afro-Caribbean.
+The cast is every character named in the title, plus one to three supporting characters, each played by an actor picked at random. Actors can play more than one part. Whenever a title ends in "Mr Pastry", Richard Hearn plays Mr Pastry. Whenever programmes are nested three deep or more, the card ends its cast with "Guest starring Mr Hofstadter as Mr Hofstadter". The company also includes Thora Hird, Jean Alexander, Tony Booth, Warren Mitchell, Rudolph Walker and Don Warrington. Neither Rudolph Walker nor Don Warrington is ever cast as the character the title calls Black or Afro-Caribbean. When a card's region is Border or Grampian, one surname on the card gets a Mc, and Gudrun Ure is in the cast.
 
 About one card in a hundred is not one of these at all: it is *Oh Mr Astable, I Didn't Know You Could Be Used As An Analogue To Digital Converter*, with Mr Astable in the cast.
 
@@ -62,7 +62,7 @@ The sponsors are:
 
 Everything the generator can say is in the lists at the top of the script in `index.html`, under "The grammar". Add to a list and the new entry can turn up at once.
 
-One thing to know: a card's code fixes a sequence of random numbers, not a choice. If a list gets longer, the same number can land on a different entry, so some old links will show something different. Two things avoid this. "The Rabbi", Mr Astable, the end credits, Don Warrington, the newer actors, the newer sponsors, the doctorates, the newer candidates and Farnborough, Iowa each take a slice from the top of every existing entry's share, so only the cards that land in that slice change. (A card that lands on the Gilmour & Waters notice also gets a new warning and cast, because the notice uses fewer random numbers than the line it replaces.) The cast is drawn after everything else, so adding actors never changes a title.
+One thing to know: a card's code fixes a sequence of random numbers, not a choice. If a list gets longer, the same number can land on a different entry, so some old links will show something different. Two things avoid this. "The Rabbi", Mr Astable, the end credits, Don Warrington, the newer actors, Border and Grampian, the newer sponsors, the doctorates, the newer candidates and Farnborough, Iowa each take a slice from the top of every existing entry's share, so only the cards that land in that slice change. (A card that lands on the Gilmour & Waters notice also gets a new warning and cast, because the notice uses fewer random numbers than the line it replaces.) The cast is drawn after everything else, so adding actors never changes a title.
 
 ## Licence
 

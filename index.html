@@ -107,6 +107,7 @@ const GAG_LISTS = {
 };
 const RABBI = 1/13; // 'The Rabbi' takes the top thirteenth of every ending's draw, so older links keep their endings
 const REGIONS = ['Southern','Anglia','ATV','LWT','Thames','Yorkshire','Rutland Weekend Television'];
+const SCOTTISH = ['Border','Grampian']; // his, 28 December: on these, one surname on the card gets a Mc and Gudrun Ure is in the cast
 const AIRLINES = ['Oman Air','El Al','Qantas','Loganair','Hinterland Aviation','Derek’s Mate’s Rental Cessna'];
 const PLACES = ['on ITV+','on Pluto','on MicMac','on BritBox','on Granada+','on LWT Gold','on selected flights on {airline}','as a bootleg DVD at Crich Car Boot'];
 const DROPPED = ['on MicMac']; // dropped 26 December; kept in the list so that cards which never drew it keep their places
@@ -162,7 +163,7 @@ function make(seed){
   const sequel = u => u < NEXT_GEN ? ': The Next Generation'
     : u < NEXT_GEN + MID * MID_SEQUELS.length ? MID_SEQUELS[Math.floor((u - NEXT_GEN) / MID)]
     : u > 1 - RARE * RARE_SEQUELS.length ? RARE_SEQUELS[Math.floor((1 - u) / RARE)] : '';
-  const credit = () => `${pick(REGIONS)}, ${YEARS[0] + Math.floor(r() * (YEARS[1] - YEARS[0] + 1))}`;
+  const credit = () => `${draw(grow(REGIONS, SCOTTISH))}, ${YEARS[0] + Math.floor(r() * (YEARS[1] - YEARS[0] + 1))}`;
   const title = depth => {
     const u0 = r(), i0 = Math.floor(u0 * NAMES.length);
     if (depth === 0 && u0 * NAMES.length - i0 > 1 - ASTABLE) { named.push('Mr Astable'); return ASTABLE_TITLE; }
@@ -177,7 +178,7 @@ function make(seed){
   // A dropped place hands its draw on to a place that needs no further draw (and is not already on the card), and the second place is still drawn
   // from the list as it was, so only the dropped place's own cards change, and only in where they are available.
   const drawPlace = (list, avoid) => { const u = r(), i = Math.floor(u * list.length); if (!DROPPED.includes(list[i]) && list[i] !== avoid) return [list[i], list[i]]; const rest = list.filter(p => !DROPPED.includes(p) && !p.includes('{') && p !== avoid); return [list[i], rest[Math.min(rest.length - 1, Math.floor((u * list.length - i) * rest.length))]]; };
-  const t = title(0), c = credit(), [raw, a] = drawPlace(PLACES);
+  let t = title(0), c = credit(), [raw, a] = drawPlace(PLACES);
   let where = place(a);
   if (r() < TWO_PLACES) where += ' and ' + place(drawPlace(PLACES.filter(p => p !== raw), a)[1]);
   const card = pick(CARDS);
@@ -210,6 +211,14 @@ function make(seed){
     const roman = [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].reduce(([out, n], [v, l]) => { while (n >= v) { out += l; n -= v; } return [out, n]; }, ['', year])[0];
     roll = {gags: lines, next: title(0), copyright: `© ${region} ${roman}`, warning: warning ? 'This programme contained language and attitudes of the time.' : ''};
     const us = r(); roll.sponsor = us < 1/2 ? fill(DISOWNED) : ROLL_SPONSORS[Math.min(ROLL_SPONSORS.length - 1, Math.floor((us - 1/2) * 2 * ROLL_SPONSORS.length))];
+  }
+  // Border and Grampian: drawn last, so no other card is touched.
+  if (SCOTTISH.includes(c.slice(0, c.lastIndexOf(', ')))) {
+    const names = cast.map(([role]) => role).filter(n => /^(Mr|Mrs|Ms|Dr|Nurse) /.test(n) && n !== 'Mr Pastry');
+    if (names.length) { const n = names[Math.floor(r() * names.length)], mc = n.replace(/^(\S+) /, '$1 Mc'), sub = x => x.split(n).join(mc);
+      t = sub(t); cast.forEach(e => { e[0] = sub(e[0]); }); if (roll) roll.gags = roll.gags.map(sub); }
+    const free = cast.map((e, i) => i).filter(i => cast[i][0] !== 'Guest starring' && cast[i][0] !== 'Mr Pastry');
+    cast[free[Math.floor(r() * free.length)]][1] = 'Gudrun Ure';
   }
   return {title: t, credit: c, warning, card, sponsor, cast, avail: `Now available ${where}.`, roll};
 }
