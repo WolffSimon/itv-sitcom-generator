@@ -52,7 +52,7 @@ The sponsors are:
 - Innes and Stanshall, with an instrument ("Because Credit Default Swaps don't have to be taxing.")
 - Buckingham, Nicks and Partners, with an instrument ("Thinking of getting into Tontines? Talk to Buckingham, Nicks and Partners.")
 - Northex Defence Dynamics ("If you want peace, prepare for war.")
-- the university: a qualification, doctorate or civic dignity, a preposterously short time, an also-ran (Michael Heseltine and Rosie Barnes among them) and a tier 2 city, or Farnborough, Iowa. About 1 in 4 of these is accredited by a rural Kenyan county's Board of Education.
+- the university: a qualification, doctorate or civic dignity, a preposterously short time, an also-ran (Michael Heseltine and Rosie Barnes among them) and a place you probably aren't going to check (Samtredia to Tiraspol), or Farnborough, Iowa. About 1 in 4 of these is accredited by a rural Kenyan county's Board of Education.
 - Learnera, with a named reaction of organic synthesis
 - Bulsara & May, solicitors, with an archaic or peculiar offence ("Accused of handling salmon in suspicious circumstances? Call Bulsara & May NOW.")
 - Gilmour & Waters LLP, who would like it to be known that Mr Waters is no longer a member of their partnership
