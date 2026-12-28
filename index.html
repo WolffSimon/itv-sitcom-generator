@@ -10,27 +10,30 @@
 :root{color-scheme:light dark;--bg:light-dark(#e58a2b,#3a1d10);--ink:light-dark(#2b1208,#fbe6c4);--btn:light-dark(#2b1208,#f0a13c);--btnink:light-dark(#fff1d8,#2b1208)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Libre Franklin",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg) url(assets/wallpaper-light.webp) 0 0/340px repeat;color:var(--ink);font:17px/1.5 "Libre Franklin",Arial,sans-serif;overflow-x:clip}
+@media (prefers-color-scheme:dark){body{background-image:url(assets/wallpaper-dark.webp)}}
+:root[data-theme=light] body{background-image:url(assets/wallpaper-light.webp)}:root[data-theme=dark] body{background-image:url(assets/wallpaper-dark.webp)}
+.card{background:light-dark(rgba(255,243,224,.95),rgba(36,16,8,.93));border-radius:16px;padding:16px 18px;box-shadow:0 6px 0 -2px rgba(43,18,8,.35)}
+header.card{margin-bottom:22px}.card.below{margin-top:22px}
 main{max-width:760px;margin:auto;padding:24px 16px 40px}
 h1{font:400 clamp(30px,6vw,42px)/1.05 Caprasimo,"Cooper Black",Georgia,serif;margin:0 0 6px}
-.sub{margin:0 0 18px;max-width:62ch;font-size:16px}
+.sub{margin:0;max-width:62ch;font-size:16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-<h1>ITV Sitcom Generator</h1>
-<p class="sub">Remember those 1970s ITV sitcoms where the whole joke was that the neighbour was a particular race? Probably not unless you’re over 50, and mercifully, most of them are no longer broadcast.</p>
+<header class="card"><h1>ITV Sitcom Generator</h1>
+<p class="sub">Remember those 1970s ITV sitcoms where the whole joke was that the neighbour was a particular race? Probably not unless you’re over 50, and mercifully, most of them are no longer broadcast.</p></header>
 <style>
-.set{background:linear-gradient(#8a4a20,#5f2e12);border-radius:20px;padding:clamp(12px,3vw,22px);box-shadow:inset 0 3px 0 #b36a34,inset 0 -6px 0 #43200c,0 12px 0 -2px rgba(43,18,8,.35)}
-.tube{background:#17120f;border-radius:26px;padding:clamp(8px,2vw,14px)}
-.screen{height:clamp(290px,56vw,400px);border-radius:28px/24px;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden;background:var(--c,#7a2e5d);color:var(--t,#ffd65c);box-shadow:inset 0 0 50px rgba(0,0,0,.4)}
-.screen{position:relative}
+/* The set, wallpaper and knob are his images, made with Gemini on 28 December; the screen is live text behind the cut-out. */
+.set{position:relative;width:min(100%,560px);aspect-ratio:676/758;margin:0 auto}
+.set .frame{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;filter:drop-shadow(0 14px 16px rgba(30,10,0,.45))}
+.set .knob{position:absolute;top:73.48%;width:6.8%;aspect-ratio:1;z-index:3;pointer-events:none;transition:transform .35s ease}
+.screen{position:absolute;left:11.83%;top:9.76%;width:76.33%;height:53.3%;z-index:1;display:flex;align-items:center;justify-content:center;padding:4.5%;overflow:hidden;background:var(--c,#7a2e5d);color:var(--t,#ffd65c);box-shadow:inset 0 0 50px rgba(0,0,0,.45)}
+.screen::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 70% 55% at 30% 22%,rgba(255,255,255,.13),transparent 60%)}
 .screen p{margin:0;width:100%;text-align:center;text-wrap:balance;font:400 44px/1.12 Caprasimo,"Cooper Black",Georgia,serif;text-shadow:0 2px 0 rgba(0,0,0,.4)}
-.panel{display:flex;gap:14px;align-items:center;padding:14px 6px 0}
-.panel i{width:30px;height:30px;border-radius:50%;background:linear-gradient(90deg,transparent 45%,#3a2a1e 45% 55%,transparent 55%),#d9c7a3;flex:none}
-.panel b{flex:1;height:26px;background:repeating-linear-gradient(90deg,#3a1a0a 0 4px,transparent 4px 9px)}
-.info{margin:26px 0 20px;min-height:136px}
+.info{margin:0 0 20px;min-height:136px}
 .info p{margin:0}
 .info [hidden]{display:none!important}
 #credit{font-weight:600;font-size:20px}
@@ -38,14 +41,14 @@ h1{font:400 clamp(30px,6vw,42px)/1.05 Caprasimo,"Cooper Black",Georgia,serif;mar
 #cast dt{font-weight:600}
 #cast dd{margin:0}
 #warn{font-size:15px;font-style:italic;margin-top:8px}
-#spons{white-space:pre-line;margin-top:14px;padding:12px 16px;border-radius:8px;background:#fff1d8;color:#7a1f12;font:400 17px/1.35 Caprasimo,"Cooper Black",Georgia,serif}
+#spons{white-space:pre-line;margin-top:14px;padding:12px 16px;border-radius:8px;border:2px solid #c9681f;background:#fff1d8;color:#7a1f12;font:400 17px/1.35 Caprasimo,"Cooper Black",Georgia,serif}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 button{min-height:48px;padding:0 20px;border:2px solid var(--ink);border-radius:24px;background:none;color:var(--ink);font:600 16px "Libre Franklin",Arial,sans-serif;cursor:pointer}
 #next{flex:1 1 200px;background:var(--btn);border-color:var(--btn);color:var(--btnink)}
 button:disabled{opacity:.45;cursor:default}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-footer{margin-top:28px;font-size:14px}
-.roll{position:absolute;left:0;right:0;top:100%;padding:0 22px;text-align:center;animation:roll var(--dur,40s) linear infinite}
+footer{margin-top:20px;font-size:14px}
+.roll{position:absolute;left:0;right:0;top:100%;padding:0 8%;text-align:center;animation:roll var(--dur,40s) linear infinite}
 @keyframes roll{to{transform:translateY(calc(-1 * var(--dist,900px)))}}
 .screen .roll p{margin:0 0 16px;font:600 19px/1.3 "Libre Franklin",Arial,sans-serif;text-shadow:0 1px 0 rgba(0,0,0,.4);text-wrap:balance}
 .screen .roll p span{display:block;font-weight:400;font-size:16px}
@@ -55,9 +58,12 @@ footer{margin-top:28px;font-size:14px}
 @media (prefers-reduced-motion:reduce){.screen.watching{display:block;overflow:auto}.roll{position:static;padding:4px 6px}}
 </style>
 <div class="set">
-  <div class="tube"><div class="screen" id="screen"><p id="title" aria-live="polite"></p></div></div>
-  <div class="panel" aria-hidden="true"><b></b><i></i><i></i></div>
+  <div class="screen" id="screen"><p id="title" aria-live="polite"></p></div>
+  <img class="frame" src="assets/set.webp" alt="" width="676" height="758">
+  <img class="knob" src="assets/knob.webp" alt="" style="left:71.67%">
+  <img class="knob" id="dial" src="assets/knob.webp" alt="" style="left:83.95%">
 </div>
+<div class="card below">
 <div class="info"><p id="credit"></p><dl id="cast" aria-label="Cast"></dl><p id="avail"></p><p id="warn"></p><p id="spons" hidden></p></div>
 <div class="btns">
   <button id="next">Other side</button>
@@ -65,6 +71,7 @@ footer{margin-top:28px;font-size:14px}
   <button id="copy">Copy</button>
 </div>
 <footer>Every programme is randomly assembled from a recursive grammar. None of them were made, though somebody will remember one.</footer>
+</div>
 </main>
 <script>
 {
@@ -233,8 +240,9 @@ let seed, now;
 function fit(){
   const p = $('title'), s = $('screen'), rl = s.querySelector('.roll');
   if (rl) { const dist = rl.offsetHeight + s.clientHeight; rl.style.setProperty('--dist', dist + 'px'); rl.style.setProperty('--dur', (dist / 40) + 's'); return; }
+  const cs = getComputedStyle(s), room = s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 6;
   let size = Math.min(50, s.clientWidth / 9);
-  do p.style.fontSize = size + 'px'; while ((p.offsetHeight > s.clientHeight - 36 || p.scrollWidth > p.clientWidth) && (size -= 1) > 8);
+  do p.style.fontSize = size + 'px'; while ((p.offsetHeight > room || p.scrollWidth > p.clientWidth) && (size -= 1) > 8);
 }
 function show(n){
   seed = n; now = make(n);
@@ -258,8 +266,10 @@ function show(n){
   try { history.replaceState(null, '', '#p' + n.toString(36)); } catch (e) {}
 }
 const fresh = () => Math.floor(Math.random() * 4294967296);
-$('next').addEventListener('click', () => { past.push(seed); show(fresh()); });
-$('back').addEventListener('click', () => { if (past.length) show(past.pop()); });
+let dial = 0; // the right-hand knob turns a notch each time the channel changes
+const turn = d => { dial += d; $('dial').style.transform = 'rotate(' + dial * 36 + 'deg)'; };
+$('next').addEventListener('click', () => { past.push(seed); show(fresh()); turn(1); });
+$('back').addEventListener('click', () => { if (past.length) { show(past.pop()); turn(-1); } });
 $('copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(now.roll ? ['You Have Been Watching', `${now.title} (${now.credit}).`, now.cast.map(([role, actor]) => role === 'Guest starring' ? 'Guest starring ' + actor : `${actor} as ${role}`).join('\n'), now.roll.gags.join('\n'), 'Next week: ' + now.roll.next, [now.avail, now.roll.warning, now.roll.copyright].filter(Boolean).join('\n'), now.roll.sponsor].filter(Boolean).join('\n\n') : [`${now.title} (${now.credit}).`, 'Cast: ' + now.cast.map(([role, actor]) => role === 'Guest starring' ? 'guest starring ' + actor : `${role} (${actor})`).join(', ') + '.', `${now.avail} ${now.warning}`.trim(), now.sponsor].filter(Boolean).join('\n\n')); $('copy').textContent = 'Copied'; }
   catch (e) { $('copy').textContent = 'Copy failed'; }

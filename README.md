@@ -18,7 +18,7 @@ That is card `#p2k`. Every card is put together at random from a recursive gramm
 
 ## Running it
 
-Open `index.html` in a browser. It is a single file and needs no server or build step. The two typefaces come from Google Fonts; without a connection the page falls back to Cooper Black, Georgia or Arial.
+Open `index.html` in a browser. It needs no server or build step, only its four images in `assets/`: the television set, the knob and two wallpapers, one for light mode and one for dark. Matthew made them with Google Gemini. The screen is live text behind the set's cut-out, and the right-hand knob turns a notch each time the channel changes. The two typefaces come from Google Fonts; without a connection the page falls back to Cooper Black, Georgia or Arial.
 
 To put it on the web with GitHub Pages, go to **Settings → Pages**, choose **Deploy from a branch**, and pick `main` and `/ (root)`. The site appears at `https://<your-user>.github.io/<repository>/`.
 
