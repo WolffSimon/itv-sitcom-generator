@@ -70,6 +70,8 @@ footer{margin-top:28px;font-size:14px}
 const NAMES = ['Mr Bastable','Mr Bletherwick','Mr Undergang','Mr Spoonable','Mr Pelmet','Mr Ofsted','Mr Honecker','Mr Khrushchev','Mr Frostrum','Mr Cremaster','Mr Spondex'];
 const SUPPORTING = ['Mr Blenkinsop','Ms Fozzet','Dr Zizek','Mrs Mandelbrot','Nurse Bisto','Charwoman']; // one to three of these join the characters named in the title
 const ACTORS = ['Leonard Rossiter','Miriam Karlin','Richard Hearn','John Bluthal','Liz Smith','Una Stubbs','Alfie Bass','Vasily Kuznetsov','Robert Lindsay','Tom Courtenay','Julie Christie'];
+const MORE_ACTORS = ['Thora Hird','Jean Alexander','Tony Booth','Warren Mitchell','Rudolph Walker']; // his, 28 December
+const NOT_BLACK = ['Rudolph Walker']; // like Don Warrington, never cast as a character the title calls Black or Afro-Caribbean
 const WARRINGTON = 1/12; // Don Warrington takes the top twelfth of every actor's draw (from 24 December), but is never cast as a character the title calls Black or Afro-Caribbean
 const ENDINGS = ['Black','Afro-Caribbean','The Vicar','My Husband','Dead','In','Upstairs','Welsh','Mr Pastry','Miriam Karlin','A Freemason','Also {name}'];
 const ASTABLE = 1/100; // the whole title is Mr Astable's, from the top hundredth of every name's first draw (from 25 December)
@@ -187,7 +189,14 @@ function make(seed){
   // The cast is drawn last, so every older link keeps its title, credit, places, sponsor and warning.
   const roles = [...new Set(named)], nNamed = roles.length, extra = SUPPORTING.slice(), k = 1 + Math.floor(r() * 3);
   for (let i = 0; i < k; i++) roles.push(extra.splice(Math.floor(r() * extra.length), 1)[0]);
-  const actor = role => { const u = r(), i = Math.floor(u * ACTORS.length), f = u * ACTORS.length - i; return f > 1 - WARRINGTON && !black.has(role) ? 'Don Warrington' : ACTORS[i]; };
+  // The newer actors take the slice of each actor's draw just below Don Warrington's, sized so that every actor but him is equally likely;
+  // only the casts that fell in that slice change. Anyone barred from a role hands it back to the actor the draw first named.
+  const actor = role => { const u = r(), i = Math.floor(u * ACTORS.length), f = u * ACTORS.length - i;
+    if (f > 1 - WARRINGTON) return black.has(role) ? ACTORS[i] : 'Don Warrington';
+    const s = (1 - WARRINGTON) * MORE_ACTORS.length / (ACTORS.length + MORE_ACTORS.length), lo = 1 - WARRINGTON - s;
+    if (f <= lo) return ACTORS[i];
+    const a = MORE_ACTORS[Math.min(MORE_ACTORS.length - 1, Math.floor((f - lo) / s * MORE_ACTORS.length))];
+    return NOT_BLACK.includes(a) && black.has(role) ? ACTORS[i] : a; };
   const cast = roles.map(role => [role, actor(role)]);
   if (pastry) cast.splice(nNamed, 0, ['Mr Pastry', 'Richard Hearn']); // Richard Hearn always plays Mr Pastry
   if (deepest >= 2) cast.push(['Guest starring', 'Mr Hofstadter as Mr Hofstadter']); // three programmes deep or more (from 24 December)
