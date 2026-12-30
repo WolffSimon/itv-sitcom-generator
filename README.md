@@ -32,6 +32,8 @@ Each card has a code, which the page keeps in its address as `#p...`, so a link 
 
 A title is "Oh {name}, I Didn't Know You Were {ending}". The ending can be another whole title, which can contain another, and so on.
 
+About three programmes in ten are instead *X and Chips*, after *Curry and Chips* (LWT, 1969): Laksa, Ackee, Brunost, Matzah, Kimchi or Jollof and Chips, and half as often Khachapuri, Ful Medames, Salat Olivier, Chimichurri, Mealie Pap or Laverbread and Chips. One can be the whole title, or the programme a title turns out to be ("Oh Mr Khrushchev, I Didn't Know You Were Ackee and Chips"). Its lead is one of the usual names, it can have a sequel like any other programme, and every card with one carries the content warning.
+
 | Part | Chance |
 | --- | --- |
 | The ending is another whole title (nesting) | 1 in 5, at every level |
@@ -43,7 +45,9 @@ A title is "Oh {name}, I Didn't Know You Were {ending}". The ending can be anoth
 | The ending is "On The Council", "The Charwoman", "Still Here" or "The Shop Steward" | 1 in 17 each, as likely as every other ending but The Rabbi |
 | A second place to watch it | about 1 in 3 |
 | A sponsor | every card |
-| A content warning | about 1 in 3, and always with the "Black" and "Afro-Caribbean" endings |
+| The whole title is *X and Chips* | 3 in 10 |
+| A nested programme is *X and Chips* | 3 in 10, at every level |
+| A content warning | about 1 in 3, and always with the "Black" and "Afro-Caribbean" endings and with *X and Chips* |
 
 The cast is every character named in the title, plus one to three supporting characters, each played by an actor picked at random. Actors can play more than one part. Whenever a title ends in "Mr Pastry", Richard Hearne plays Mr Pastry. Whenever programmes are nested three deep or more, the card ends its cast with "Guest starring Mr Hofstadter as Mr Hofstadter". The company also includes Thora Hird, Jean Alexander, Tony Booth, Warren Mitchell, Rudolph Walker and Don Warrington. Neither Rudolph Walker nor Don Warrington is ever cast as the character the title calls Black or Afro-Caribbean. When a card's region is Border or Grampian, one surname on the card gets a Mc, and Gudrun Ure is in the cast.
 
@@ -67,7 +71,7 @@ The sponsors are:
 
 Everything the generator can say is in the lists at the top of the script in `index.html`, under "The grammar". Add to a list and the new entry can turn up at once.
 
-One thing to know: a card's code fixes a sequence of random numbers, not a choice. If a list gets longer, the same number can land on a different entry, so some old links will show something different. Two things avoid this. "The Rabbi", Mr Astable, the end credits, Don Warrington, the newer actors, Border and Grampian, the newer sponsors, the doctorates, the newer candidates and Farnborough, Iowa each take a slice from the top of every existing entry's share, so only the cards that land in that slice change. (A card that lands on the Gilmour & Waters notice also gets a new warning and cast, because the notice uses fewer random numbers than the line it replaces.) The cast is drawn after everything else, so adding actors never changes a title.
+One thing to know: a card's code fixes a sequence of random numbers, not a choice. If a list gets longer, the same number can land on a different entry, so some old links will show something different. Two things avoid this. "The Rabbi", Mr Astable, *X and Chips* (from the bottom of the share), the end credits, Don Warrington, the newer actors, Border and Grampian, the newer sponsors, the doctorates, the newer candidates and Farnborough, Iowa each take a slice from the top of every existing entry's share, so only the cards that land in that slice change. (A card that lands on the Gilmour & Waters notice also gets a new warning and cast, because the notice uses fewer random numbers than the line it replaces.) The cast is drawn after everything else, so adding actors never changes a title.
 
 ## Licence
 
