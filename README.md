@@ -2,7 +2,7 @@
 
 Title cards for British sitcoms of 1966 to 1989 that were never made.
 
-The page carries one line under its heading: "Remember those 1970s ITV sitcoms where the whole joke was that the neighbour was a particular race? Probably not unless you're over 50, and mercifully, most of them are no longer broadcast."
+The page carries one line under its heading: "Remember those 1970s ITV sitcoms? Probably not, and most of them are mercifully no longer shown." (his, 31 December 2026)
 
 > **Oh Mr Pelmet, I Didn't Know You Were The Charwoman**
 > Southern, 1983
