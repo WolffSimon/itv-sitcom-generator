@@ -18,9 +18,11 @@ That is card `#p2k`. Every card is put together at random from a recursive gramm
 
 ## Running it
 
-Open `index.html` in a browser. It needs no server or build step, only its four images in `assets/`: the television set, the knob and two wallpapers, one for light mode and one for dark. Matthew made them with Google Gemini. The screen is live text behind the set's cut-out, and the right-hand knob turns a notch each time the channel changes. The two typefaces come from Google Fonts; without a connection the page falls back to Cooper Black, Georgia or Arial.
+Play it at https://wolffsimon.github.io/itv-sitcom-generator/.
 
-To put it on the web with GitHub Pages, go to **Settings → Pages**, choose **Deploy from a branch**, and pick `main` and `/ (root)`. The site appears at `https://<your-user>.github.io/<repository>/`.
+To run your own copy, open `index.html` in a browser. It needs no server or build step, only its four images in `assets/`: the television set, the knob and two wallpapers, one for light mode and one for dark. Matthew made them with Google Gemini. A fifth, `assets/preview.jpg`, is the picture that appears when a link to the site is shared; it is a 1970s studio sitting room, also made with Gemini, with the title set on a card. The screen is live text behind the set's cut-out, and the right-hand knob turns a notch each time the channel changes. The two typefaces come from Google Fonts; without a connection the page falls back to Cooper Black, Georgia or Arial.
+
+To put it on the web with GitHub Pages, go to **Settings → Pages**, choose **Deploy from a branch**, and pick `main` and `/ (root)`. The site appears at `https://<your-user>.github.io/<repository>/`. The sharing tags in the page's head point at this repository's address, so change `og:url` and `og:image` for a copy elsewhere.
 
 - **Other side** changes channel to a new card.
 - **Back** returns to the card before.
