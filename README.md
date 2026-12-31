@@ -30,7 +30,7 @@ Each card has a code, which the page keeps in its address as `#p...`, so a link 
 
 ## How a card is made
 
-A title is "Oh {name}, I Didn't Know You Were {ending}". The ending can be another whole title, which can contain another, and so on.
+A title is "Oh {name}, I Didn't Know You Were {ending}", where the name is one of fifteen, from Mr Bastable to Ms Le Guin. The ending can be another whole title, which can contain another, and so on.
 
 About three programmes in ten are instead *X and Chips*, after *Curry and Chips* (LWT, 1969): Laksa, Ackee, Brunost, Matzah, Kimchi or Jollof and Chips, and half as often Khachapuri, Ful Medames, Salat Olivier, Chimichurri, Mealie Pap or Laverbread and Chips. One can be the whole title, or the programme a title turns out to be ("Oh Mr Khrushchev, I Didn't Know You Were Ackee and Chips"). Its lead is one of the usual names, it can have a sequel like any other programme, and every card with one carries the content warning.
 
