@@ -167,6 +167,15 @@ const CITIES = grow(['Samtredia','Banja Luka','Bielefeld','Kimberley','Schaan','
 const ACCREDITED = ['','','','\nAccredited by the {county} County Board of Education.']; // occasionally: 1 in 4
 const COUNTIES = ['Marsabit','Turkana','Wajir','Mandera','Garissa','Isiolo','Samburu','West Pokot','Tana River','Lamu','Kitui','Makueni','Kwale','Baringo','Elgeyo-Marakwet','Nyamira','Siaya','Busia','Homa Bay','Vihiga','Laikipia','Nyandarua','Tharaka-Nithi','Taita-Taveta','Bomet','Narok']; // rural counties of Kenya
 const NOTICE = 'Gilmour & Waters LLP would like it to be known that Mr Waters is no longer a member of our partnership.';
+// The end credits' sponsors (his, 31 December: "mostly disavowals"): three rolls in four end on a disavowal, the rest on the two firms.
+const DISAVOWALS = ['{disowned}','{disowned}',NOTICE,
+  'Bulsara & May wish to make clear that they did not act for the defendant in the matter of {crime}.',
+  'Patten, Henri and Partners would like to apologise for any alarm caused by their earlier statements on {panic}.',
+  'Innes and Stanshall wish to state that they have never knowingly sold {instrument} to a member of the public.',
+  'Learnera accepts no liability for any attempt to perform {process} at home.',
+  'Northex Defence Dynamics wishes to make clear that none of the weapons in this programme were supplied by it.',
+  'Birds Eye would like to make clear that it cannot guarantee it’s chips.',
+  'McGough & Co regret that they are unable to accept instructions under {legal}.'];
 // From the Traybake generator (his, 31 December): Patten, Henri and Partners, and McGough & Co, the third Mersey poet.
 const PANIC = ['video nasties','acid house','Dungeons & Dragons','glue sniffing','Space Invaders','skateboarding','backwards messages in heavy metal','Ouija boards','punk','satanic ritual abuse','poppers','the Tango Man','Tazos','Tamagotchis','Bart Simpson Mania','the Moonies','Power Rangers','Clackers','Night Trap','Hooch™ brand “Alco Pops”','snuff movies','the Animal Farm video'];
 const LEGAL = ['the Occupiers’ Liability Act','UK GDPR','the Animal By-Products Regulations','the Weights and Measures Act','the Reservoirs Act 1975','the Party Wall etc. Act 1996','the Control of Substances Hazardous to Health Regulations','the Dangerous Dogs Act','the Burial Act 1857','the Unsolicited Goods and Services Act','R v Brown [1993]'];
@@ -185,7 +194,7 @@ const SPONSOR_TABLE = [
 const CRIMES = ['simony','bigamy','barratry','champerty','embracery','affray','misprision of treason','praemunire','witchcraft','fraudulent mediumship','furious driving','making a slide upon ice','flying a kite to the annoyance of the inhabitants','beating a carpet in the street','handling salmon in suspicious circumstances','being drunk in charge of a cow','wearing armour in Parliament','being a common scold','regrating','pretending to be a laird'];
 const BRANDS = ['Sponsored by Birds Eye Potato Waffles. They’re waffly versatile!','Sponsored by Birds Eye Grillsteaks. We hope it’s chips!','Sponsored by Cookeen. Give us a little lift with Cookeen!','Sponsored by Cadbury’s Smash. For mash get Smash!'];
 const PROCESSES = ['the Horner–Wadsworth–Emmons olefination','the Buchwald–Hartwig amination','the Suzuki–Miyaura cross-coupling','the Meerwein–Ponndorf–Verley reduction','the Hofmann–Löffler–Freytag reaction','the Corey–Bakshi–Shibata reduction','the Morita–Baylis–Hillman reaction','the Nozaki–Hiyama–Kishi coupling','the Vilsmeier–Haack formylation','the Bischler–Napieralski cyclisation','the Mukaiyama aldol addition','the Sharpless asymmetric dihydroxylation','the Baeyer–Villiger oxidation','the Wolff–Kishner reduction','the Paal–Knorr pyrrole synthesis','the Ireland–Claisen rearrangement','the Arndt–Eistert homologation','the Dess–Martin periodinane oxidation','the Hantzsch dihydropyridine synthesis','the Knoevenagel condensation']; // named reactions of organic synthesis
-const LISTS = {instrument: grow(INSTRUMENTS, MORE_INSTRUMENTS), award: AWARDS, period: PERIODS, candidate: CANDIDATES, city: CITIES, accredited: ACCREDITED, county: COUNTIES, process: PROCESSES, crime: CRIMES, panic: PANIC, legal: LEGAL, cashiered: grow(CASHIERED, ['Jonathan Aitken']), hants: HANTS, midwest: MIDWEST};
+const LISTS = {instrument: grow(INSTRUMENTS, MORE_INSTRUMENTS), award: AWARDS, period: PERIODS, candidate: CANDIDATES, city: CITIES, accredited: ACCREDITED, county: COUNTIES, process: PROCESSES, crime: CRIMES, panic: PANIC, legal: LEGAL, disowned: [DISOWNED], cashiered: grow(CASHIERED, ['Jonathan Aitken']), hants: HANTS, midwest: MIDWEST};
 const WARNED = 0.35;   // chance of a content warning
 const WARNING = 'Contains language and attitudes of the time.';
 const WARN_ALWAYS = ['Black','Afro-Caribbean']; // these endings always carry the warning
@@ -209,7 +218,7 @@ function make(seed){
   const title = depth => {
     const u0 = r(), i0 = Math.floor(u0 * NAMES.length);
     if (depth === 0 && u0 * NAMES.length - i0 > 1 - ASTABLE) { named.push('Mr Astable'); return ASTABLE_TITLE; }
-    if (depth === 0 && u0 * NAMES.length - i0 > 1 - ASTABLE - WATCHING) watching = true;
+    if (depth === 0 && u0 * NAMES.length - i0 > 1 - ASTABLE - WATCHING * (1 - CHIPS - CARRY)) watching = true; // narrowed 31 December, so the whole share stays 1 in 4 now X and Chips and Carry On draw their own
     if (u0 * NAMES.length - i0 < CHIPS) { // X and Chips: its lead is the name this draw would have given; its own draws follow
       named.push(NAMES[i0]); if (depth > deepest) deepest = depth; flagged = true;
       if (depth === 0 && r() < WATCHING) watching = true;
@@ -282,7 +291,7 @@ function make(seed){
     const year = +c.slice(c.lastIndexOf(', ') + 2), region = c.slice(0, c.lastIndexOf(', '));
     const roman = [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].reduce(([out, n], [v, l]) => { while (n >= v) { out += l; n -= v; } return [out, n]; }, ['', year])[0];
     roll = {gags: lines, next: title(0), copyright: `© ${region} ${roman}`, warning: warning ? 'This programme contained language and attitudes of the time.' : ''};
-    const us = r(); roll.sponsor = us < 1/2 ? fill(DISOWNED) : ROLL_SPONSORS[Math.min(ROLL_SPONSORS.length - 1, Math.floor((us - 1/2) * 2 * ROLL_SPONSORS.length))];
+    const us = r(); roll.sponsor = us < 3/4 ? agree(fill(fill(DISAVOWALS[Math.min(DISAVOWALS.length - 1, Math.floor(us * 4 / 3 * DISAVOWALS.length))]))) : ROLL_SPONSORS[Math.min(ROLL_SPONSORS.length - 1, Math.floor((us - 3/4) * 4 * ROLL_SPONSORS.length))];
   }
   // Border and Grampian: drawn last, so no other card is touched.
   if (SCOTTISH.includes(c.slice(0, c.lastIndexOf(', ')))) {
