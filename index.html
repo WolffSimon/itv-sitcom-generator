@@ -167,10 +167,12 @@ const CITIES = grow(['Samtredia','Banja Luka','Bielefeld','Kimberley','Schaan','
 const ACCREDITED = ['','','','\nAccredited by the {county} County Board of Education.']; // occasionally: 1 in 4
 const COUNTIES = ['Marsabit','Turkana','Wajir','Mandera','Garissa','Isiolo','Samburu','West Pokot','Tana River','Lamu','Kitui','Makueni','Kwale','Baringo','Elgeyo-Marakwet','Nyamira','Siaya','Busia','Homa Bay','Vihiga','Laikipia','Nyandarua','Tharaka-Nithi','Taita-Taveta','Bomet','Narok']; // rural counties of Kenya
 const NOTICE = 'Gilmour & Waters LLP would like it to be known that Mr Waters is no longer a member of our partnership.';
+// Lost media that turned out made up, crap or harmless (his, 31 December, from the report "Lost media: made up, crap or harmless"): what Patten, Henri and Partners take back.
+const LOST = ['The Driller Killer','Polybius','the names of Captain Pugwash’s crew','Candle Cove','Snuff','Cracks','Clockman','the banned Rainbow episode','the Vrillon broadcast','the Backrooms','Atari’s buried E.T. cartridges','Sesame Street’s Wicked Witch episode','Heil Honey I’m Home!','Hardwicke House','The Melting Pot','the Max Headroom incident','Shazaam','Celebrity Number Six','the Star Wars Holiday Special','the Thomas the Tank Engine pilot'];
 // The end credits' sponsors (his, 31 December: "mostly disavowals"): three rolls in four end on a disavowal, the rest on the two firms.
 const DISAVOWALS = ['{disowned}','{disowned}',NOTICE,
   'Bulsara & May wish to make clear that they did not act for the defendant in the matter of {crime}.',
-  'Patten, Henri and Partners would like to apologise for any alarm caused by their earlier statements on {panic}.',
+  'Patten, Henri and Partners withdraw their earlier statements on {lost} and apologise for any alarm caused.',
   'Innes and Stanshall wish to state that they have never knowingly sold {instrument} to a member of the public.',
   'Learnera accepts no liability for any attempt to perform {process} at home.',
   'Northex Defence Dynamics wishes to make clear that none of the weapons in this programme were supplied by it.',
@@ -194,7 +196,7 @@ const SPONSOR_TABLE = [
 const CRIMES = ['simony','bigamy','barratry','champerty','embracery','affray','misprision of treason','praemunire','witchcraft','fraudulent mediumship','furious driving','making a slide upon ice','flying a kite to the annoyance of the inhabitants','beating a carpet in the street','handling salmon in suspicious circumstances','being drunk in charge of a cow','wearing armour in Parliament','being a common scold','regrating','pretending to be a laird'];
 const BRANDS = ['Sponsored by Birds Eye Potato Waffles. They’re waffly versatile!','Sponsored by Birds Eye Grillsteaks. We hope it’s chips!','Sponsored by Cookeen. Give us a little lift with Cookeen!','Sponsored by Cadbury’s Smash. For mash get Smash!'];
 const PROCESSES = ['the Horner–Wadsworth–Emmons olefination','the Buchwald–Hartwig amination','the Suzuki–Miyaura cross-coupling','the Meerwein–Ponndorf–Verley reduction','the Hofmann–Löffler–Freytag reaction','the Corey–Bakshi–Shibata reduction','the Morita–Baylis–Hillman reaction','the Nozaki–Hiyama–Kishi coupling','the Vilsmeier–Haack formylation','the Bischler–Napieralski cyclisation','the Mukaiyama aldol addition','the Sharpless asymmetric dihydroxylation','the Baeyer–Villiger oxidation','the Wolff–Kishner reduction','the Paal–Knorr pyrrole synthesis','the Ireland–Claisen rearrangement','the Arndt–Eistert homologation','the Dess–Martin periodinane oxidation','the Hantzsch dihydropyridine synthesis','the Knoevenagel condensation']; // named reactions of organic synthesis
-const LISTS = {instrument: grow(INSTRUMENTS, MORE_INSTRUMENTS), award: AWARDS, period: PERIODS, candidate: CANDIDATES, city: CITIES, accredited: ACCREDITED, county: COUNTIES, process: PROCESSES, crime: CRIMES, panic: PANIC, legal: LEGAL, disowned: [DISOWNED], cashiered: grow(CASHIERED, ['Jonathan Aitken']), hants: HANTS, midwest: MIDWEST};
+const LISTS = {instrument: grow(INSTRUMENTS, MORE_INSTRUMENTS), award: AWARDS, period: PERIODS, candidate: CANDIDATES, city: CITIES, accredited: ACCREDITED, county: COUNTIES, process: PROCESSES, crime: CRIMES, panic: PANIC, legal: LEGAL, lost: LOST, disowned: [DISOWNED], cashiered: grow(CASHIERED, ['Jonathan Aitken']), hants: HANTS, midwest: MIDWEST};
 const WARNED = 0.35;   // chance of a content warning
 const WARNING = 'Contains language and attitudes of the time.';
 const WARN_ALWAYS = ['Black','Afro-Caribbean']; // these endings always carry the warning
