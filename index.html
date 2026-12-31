@@ -90,6 +90,14 @@ const CHIPS = 0.3; // his, 30 December: "1/4 or more at top level"
 const CHIPS_SHORT = ['Laksa','Ackee','Brunost','Matzah','Kimchi','Jollof']; // two syllables, stress first: drawn twice as often
 const CHIPS_LONG = ['Khachapuri','Ful Medames','Salat Olivier','Chimichurri','Mealie Pap','Laverbread'];
 const CHIPS_FOODS = [...CHIPS_SHORT, ...CHIPS_SHORT, ...CHIPS_LONG];
+// Carry On (his, 31 December): the slice just above X and Chips, at every level. The promise of innuendo, kept by a field manual.
+const CARRY = 0.2; // his: "2 in 10 for now"
+const CARRY_ON = ['Utilising The Kukri To Dispatch Enemies With Speed And Efficiency','Observing The Noble Tradition Of Scandinavian Cooperation',
+  'Maintaining The Correct Tyre Pressures On Laden Goods Vehicles','Reconciling The Petty Cash Ledger At Quarter End',
+  'Ensuring Compliance With Part G Of The Building Regulations','Diagnosing Footrot In The Upland Flock',
+  'Laying Linoleum In Accordance With The Relevant British Standard'];
+const CARRY_CAST = ['Sid James','Barbara Windsor','Charles Hawtrey','Bernard Bresslaw']; // a slice just below the newer actors'; at least two on every Carry On card
+const CARRYING_ON = 'Carrying On'; // his, 31 December: an ending, from the band just below the newer endings
 const ASTABLE = 1/100; // the whole title is Mr Astable's, from the top hundredth of every name's first draw (from 25 December)
 const ASTABLE_TITLE = 'Oh Mr Astable, I Didn’t Know You Could Be Used As An Analogue To Digital Converter';
 // You Have Been Watching (from 26 December): the next twentieth of the first name draw rolls the programme's end credits in place of its title card.
@@ -175,7 +183,7 @@ function make(seed){
   const draw = L => { if (Array.isArray(L)) return pick(L); const u = r(), n = L.base.length, a = L.added.length, i = Math.floor(u * n), f = u * n - i, s = a / (n + a); if (f > 1 - s) return L.added[Math.min(a - 1, Math.floor((f - 1 + s) / s * a))]; return L.dropped && L.dropped.includes(L.base[i]) ? L.added[Math.min(a - 1, Math.floor(f / (1 - s) * a))] : L.base[i]; };
   let flagged = false;
   const named = [], black = new Set(); // black: the character the title calls Black or Afro-Caribbean
-  let pastry = false, deepest = 0, watching = false, robo = false;
+  let pastry = false, deepest = 0, watching = false, robo = false, carry = false;
   // One draw decides the sequel: The Next Generation from the bottom of the range, then the moderate ones, and the rare ones from the very top.
   const sequel = u => u < NEXT_GEN ? ': The Next Generation'
     : u < NEXT_GEN + MID * MID_SEQUELS.length ? MID_SEQUELS[Math.floor((u - NEXT_GEN) / MID)]
@@ -191,10 +199,16 @@ function make(seed){
       const food = pick(CHIPS_FOODS), sq = sequel(r()); if (MID_SEQUELS.includes(sq)) robo = true;
       return `${food} and Chips${sq}`;
     }
+    if (u0 * NAMES.length - i0 < CHIPS + CARRY) { // Carry On: the same arrangement, one slice up
+      named.push(NAMES[i0]); if (depth > deepest) deepest = depth; carry = true;
+      if (depth === 0 && r() < WATCHING) watching = true;
+      const what = pick(CARRY_ON), sq = sequel(r()); if (MID_SEQUELS.includes(sq)) robo = true;
+      return `Carry On ${what}${sq}`;
+    }
     const name = NAMES[i0]; named.push(name); if (depth > deepest) deepest = depth;
     let end;
     if (r() < NEST && depth < 40) end = title(depth + 1) + (r() < CREDITED ? ` (${credit()})` : '');
-    else { const u = r(), i = Math.floor(u * ENDINGS.length), f = u * ENDINGS.length - i; const sE = (1 - RABBI) * MORE_ENDINGS.length / (ENDINGS.length + MORE_ENDINGS.length), loE = 1 - RABBI - sE; end = (f > 1 - RABBI ? 'The Rabbi' : f > loE ? MORE_ENDINGS[Math.min(MORE_ENDINGS.length - 1, Math.floor((f - loE) / sE * MORE_ENDINGS.length))] : ENDINGS[i]).replace('{name}', () => { const n = pick(NAMES); named.push(n); return n; }); if (WARN_ALWAYS.includes(end)) { flagged = true; black.add(name); } if (end === 'Mr Pastry') pastry = true; }
+    else { const u = r(), i = Math.floor(u * ENDINGS.length), f = u * ENDINGS.length - i; const sE = (1 - RABBI) * MORE_ENDINGS.length / (ENDINGS.length + MORE_ENDINGS.length), loE = 1 - RABBI - sE, sC = (1 - RABBI) / (ENDINGS.length + MORE_ENDINGS.length + 1); end = (f > 1 - RABBI ? 'The Rabbi' : f > loE ? MORE_ENDINGS[Math.min(MORE_ENDINGS.length - 1, Math.floor((f - loE) / sE * MORE_ENDINGS.length))] : f > loE - sC ? CARRYING_ON : ENDINGS[i]).replace('{name}', () => { const n = pick(NAMES); named.push(n); return n; }); if (WARN_ALWAYS.includes(end)) { flagged = true; black.add(name); } if (end === 'Mr Pastry') pastry = true; }
     const sq = sequel(r()); if (MID_SEQUELS.includes(sq)) robo = true;
     return `Oh ${name}, I Didn’t Know You Were ${end}${sq}`;
   };
@@ -202,7 +216,7 @@ function make(seed){
   // A dropped place hands its draw on to a place that needs no further draw (and is not already on the card), and the second place is still drawn
   // from the list as it was, so only the dropped place's own cards change, and only in where they are available.
   const drawPlace = (list, avoid) => { const u = r(), i = Math.floor(u * list.length); if (!DROPPED.includes(list[i]) && list[i] !== avoid) return [list[i], list[i]]; const rest = list.filter(p => !DROPPED.includes(p) && !p.includes('{') && p !== avoid); return [list[i], rest[Math.min(rest.length - 1, Math.floor((u * list.length - i) * rest.length))]]; };
-  let t = title(0); const roboShow = robo; // his, 28 December: every 2000 or 2050 instalment on the card brings a Robo-Charwoman (next week's title doesn't count)
+  let t = title(0); const roboShow = robo, carryShow = carry; // his, 28 December: every 2000 or 2050 instalment on the card brings a Robo-Charwoman (next week's title doesn't count)
   let c = credit(), [raw, a] = drawPlace(PLACES);
   let where = place(a);
   if (r() < TWO_PLACES) where += ' and ' + place(drawPlace(PLACES.filter(p => p !== raw), a)[1]);
@@ -220,13 +234,28 @@ function make(seed){
   const actor = role => { const u = r(), i = Math.floor(u * ACTORS.length), f = u * ACTORS.length - i;
     if (f > 1 - WARRINGTON) return black.has(role) ? ACTORS[i] : 'Don Warrington';
     const s = (1 - WARRINGTON) * MORE_ACTORS.length / (ACTORS.length + MORE_ACTORS.length), lo = 1 - WARRINGTON - s;
-    if (f <= lo) return ACTORS[i];
+    const sC = (1 - WARRINGTON) * CARRY_CAST.length / (ACTORS.length + MORE_ACTORS.length + CARRY_CAST.length);
+    if (f <= lo - sC) return ACTORS[i];
+    if (f <= lo) return CARRY_CAST[Math.min(CARRY_CAST.length - 1, Math.floor((f - lo + sC) / sC * CARRY_CAST.length))];
     const a = MORE_ACTORS[Math.min(MORE_ACTORS.length - 1, Math.floor((f - lo) / s * MORE_ACTORS.length))];
     return NOT_BLACK.includes(a) && black.has(role) ? ACTORS[i] : a; };
   const cast = roles.map(role => [role, actor(role)]);
   if (roboShow) cast.push(['Robo-Charwoman', actor('Robo-Charwoman')]); // her actor is drawn here, so only the cards that have her change
   if (pastry) cast.splice(nNamed, 0, ['Mr Pastry', 'Richard Hearne']); // Richard Hearne always plays Mr Pastry
   if (deepest >= 2) cast.push(['Guest starring', 'Mr Hofstadter as Mr Hofstadter']); // three programmes deep or more (from 24 December)
+  // Carry On: at least two of the four, drawn here so only Carry On cards change; Mr Pastry and the guest star keep their parts.
+  if (carryShow) {
+    const special = i => ['Guest starring','Mr Pastry'].includes(cast[i][0]);
+    for (let guard = 0; guard < 4; guard++) {
+      const held = cast.map(e => e[1]).filter(a => CARRY_CAST.includes(a)), have = new Set(held);
+      if (have.size >= 2) break;
+      // a slot is open if its actor is not one of the four, or is one of the four playing more than one part
+      const open = cast.map((e, i) => i).filter(i => !special(i) && (!CARRY_CAST.includes(cast[i][1]) || held.filter(a => a === cast[i][1]).length > 1));
+      const four = CARRY_CAST.filter(a => !have.has(a));
+      if (!open.length) break;
+      cast[open[Math.floor(r() * open.length)]][1] = four[Math.floor(r() * four.length)];
+    }
+  }
   // The end credits, for one card in four: drawn after everything above, so nothing else about the programme changes.
   let roll = null;
   if (watching) {
@@ -243,7 +272,8 @@ function make(seed){
     const names = cast.map(([role]) => role).filter(n => /^(Mr|Mrs|Ms|Dr|Nurse) /.test(n) && n !== 'Mr Pastry');
     if (names.length) { const n = names[Math.floor(r() * names.length)], mc = n.replace(/^(\S+) /, '$1 Mc'), sub = x => x.split(n).join(mc);
       t = sub(t); cast.forEach(e => { e[0] = sub(e[0]); }); if (roll) roll.gags = roll.gags.map(sub); }
-    const free = cast.map((e, i) => i).filter(i => cast[i][0] !== 'Guest starring' && cast[i][0] !== 'Mr Pastry');
+    const free0 = cast.map((e, i) => i).filter(i => cast[i][0] !== 'Guest starring' && cast[i][0] !== 'Mr Pastry');
+    const keep = carryShow ? free0.filter(i => !CARRY_CAST.includes(cast[i][1])) : free0, free = keep.length ? keep : free0; // Gudrun Ure never displaces the Carry On two
     cast[free[Math.floor(r() * free.length)]][1] = 'Gudrun Ure';
   }
   return {title: t, credit: c, warning, card, sponsor, cast, avail: `Now available ${where}.`, roll};
