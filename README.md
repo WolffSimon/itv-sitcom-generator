@@ -34,7 +34,7 @@ A title is "Oh {name}, I Didn't Know You Were {ending}". The ending can be anoth
 
 About three programmes in ten are instead *X and Chips*, after *Curry and Chips* (LWT, 1969): Laksa, Ackee, Brunost, Matzah, Kimchi or Jollof and Chips, and half as often Khachapuri, Ful Medames, Salat Olivier, Chimichurri, Mealie Pap or Laverbread and Chips. One can be the whole title, or the programme a title turns out to be ("Oh Mr Khrushchev, I Didn't Know You Were Ackee and Chips"). Its lead is one of the usual names, it can have a sequel like any other programme, and every card with one carries the content warning.
 
-About two programmes in ten are *Carry On* films, which promise innuendo and deliver a field manual: *Carry On Utilising The Kukri To Dispatch Enemies With Speed And Efficiency*, *Carry On Observing The Noble Tradition Of Scandinavian Cooperation*, *Carry On Ensuring Compliance With Part G Of The Building Regulations* and others. Like X and Chips, one can be the whole title or the programme a title turns out to be, with a lead from the usual names and a sequel like any other. Every card with one casts at least two of Sid James, Barbara Windsor, Charles Hawtrey and Bernard Bresslaw (on a Border or Grampian two-hander, one of them and Gudrun Ure).
+About two programmes in ten are *Carry On* films, which promise innuendo and deliver a field manual: *Carry On Utilising The Kukri To Dispatch Enemies With Speed And Efficiency*, *Carry On Toasting Each Guest In Turn At The Direction Of The Tamada*, *Carry On Ensuring Compliance With Part G Of The Building Regulations* and seventeen others. Half are someone's customs, accurate and utterly out of place; half are manuals. Like X and Chips, one can be the whole title or the programme a title turns out to be, with a lead from the usual names and a sequel like any other. Every card with one casts at least two of Sid James, Barbara Windsor, Charles Hawtrey and Bernard Bresslaw (on a Border or Grampian two-hander, one of them and Gudrun Ure).
 
 | Part | Chance |
 | --- | --- |
@@ -62,21 +62,25 @@ About one card in a hundred is not one of these at all: it is *Oh Mr Astable, I 
 
 About one card in four rolls its programme's end credits instead: a *You Have Been Watching* scroll, with the cast as actor and role, three gags from their own slots (Bond films to return in, costumes and who supplied them, where it was filmed "entirely on location", thanks, kind permissions, animals harmed or not, resemblances, theme tunes), next week's programme, the copyright in Roman numerals, and a sponsor of their own: half the time the county board of education that accredits the university sponsor, wishing to clarify that it has never heard of a university named after a disgraced public figure, in a town of the Blackwater Valley or the Reading and Basingstoke commuter belt, in a Midwestern state (Wokingham comes up twice as often, being the funniest); otherwise Amodei and Amodei or Huang and Co. It is the same programme the title card would have shown. Under reduced motion the credits sit still and can be scrolled by hand.
 
-The sponsors are:
-- Innes and Stanshall, with an instrument ("Because Credit Default Swaps don't have to be taxing.")
-- Buckingham, Nicks and Partners, with an instrument ("Thinking of getting into Tontines? Talk to Buckingham, Nicks and Partners.")
-- Northex Defence Dynamics ("If you want peace, prepare for war.")
-- the university: a qualification, doctorate or civic dignity, a preposterously short time, an also-ran (Michael Heseltine and Rosie Barnes among them) and a place you probably aren't going to check (Samtredia to Tiraspol), or Farnborough, Iowa. About 1 in 4 of these is accredited by a rural Kenyan county's Board of Education.
-- Learnera, with a named reaction of organic synthesis
-- Bulsara & May, solicitors, with an archaic or peculiar offence ("Accused of handling salmon in suspicious circumstances? Call Bulsara & May NOW.")
-- Gilmour & Waters LLP, who would like it to be known that Mr Waters is no longer a member of their partnership
-- period brands: Birds Eye Potato Waffles ("They're waffly versatile!"), Birds Eye Grillsteaks ("We hope it's chips!"), Cookeen ("Give us a little lift with Cookeen!") and Cadbury's Smash ("For mash get Smash!")
+Every card has a sponsor. Out of a hundred cards:
+- 16: the university: a qualification, doctorate or civic dignity, a preposterously short time, an also-ran (Michael Heseltine and Rosie Barnes among them) and a place you probably aren't going to check (Samtredia to Tiraspol), or Farnborough, Iowa. About 1 in 4 of these is accredited by a rural Kenyan county's Board of Education.
+- 14: Bulsara & May, solicitors, with an archaic or peculiar offence ("Accused of handling salmon in suspicious circumstances? Call Bulsara & May NOW.")
+- 12: Patten, Henri and Partners, with a moral panic ("Want the facts on Clackers? Click here for more.")
+- 12: Learnera, with a named reaction of organic synthesis
+- 12: period brands: Birds Eye Potato Waffles ("They're waffly versatile!"), Birds Eye Grillsteaks ("We hope it's chips!"), Cookeen ("Give us a little lift with Cookeen!") and Cadbury's Smash ("For mash get Smash!")
+- 8: Innes and Stanshall, with an instrument ("Because Credit Default Swaps don't have to be taxing.")
+- 8: Buckingham, Nicks and Partners, with an instrument ("Thinking of getting into Tontines? Talk to Buckingham, Nicks and Partners.")
+- 8: McGough & Co, with a statute ("Tired of consequential losses arising from the Reservoirs Act 1975? Talk to McGough & Co.")
+- 6: Gilmour & Waters LLP, who would like it to be known that Mr Waters is no longer a member of their partnership
+- 4: Northex Defence Dynamics ("If you want peace, prepare for war.")
+
+Patten, Henri and Partners and McGough & Co come from the Traybake generator. The shares were rearranged on 31 December 2026, which changed the sponsor on most older links.
 
 ## Adding jokes
 
 Everything the generator can say is in the lists at the top of the script in `index.html`, under "The grammar". Add to a list and the new entry can turn up at once.
 
-One thing to know: a card's code fixes a sequence of random numbers, not a choice. If a list gets longer, the same number can land on a different entry, so some old links will show something different. Two things avoid this. "The Rabbi", Mr Astable, *X and Chips* (from the bottom of the share), *Carry On* (the slice above it), "Carrying On" (below the newer endings), the Carry On four (below the newer actors), the end credits, Don Warrington, the newer actors, Border and Grampian, the newer sponsors, the doctorates, the newer candidates and Farnborough, Iowa each take a slice from the top of every existing entry's share, so only the cards that land in that slice change. (A card that lands on the Gilmour & Waters notice also gets a new warning and cast, because the notice uses fewer random numbers than the line it replaces.) The cast is drawn after everything else, so adding actors never changes a title.
+One thing to know: a card's code fixes a sequence of random numbers, not a choice. If a list gets longer, the same number can land on a different entry, so some old links will show something different. Two things avoid this. "The Rabbi", Mr Astable, *X and Chips* (from the bottom of the share), *Carry On* (the slice above it), "Carrying On" (below the newer endings), the Carry On four (below the newer actors), the end credits, Don Warrington, the newer actors, Border and Grampian, the doctorates, the newer candidates and Farnborough, Iowa each take a slice from the top of every existing entry's share, so only the cards that land in that slice change. (A card that lands on the Gilmour & Waters notice also gets a new warning and cast, because the notice uses fewer random numbers than the line it replaces.) The cast is drawn after everything else, so adding actors never changes a title.
 
 ## Licence
 
