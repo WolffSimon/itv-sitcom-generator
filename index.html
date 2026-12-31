@@ -81,9 +81,9 @@ const NEWER_NAMES = ['Mr Satterthwaite','Mr Decker','Mrs Armitage','Ms Le Guin']
 const SUPPORTING = ['Mr Blenkinsop','Ms Fozzet','Dr Zizek','Mrs Mandelbrot','Nurse Bisto','Charwoman']; // one to three of these join the characters named in the title
 const ACTORS = ['Leonard Rossiter','Miriam Karlin','Richard Hearne','John Bluthal','Liz Smith','Una Stubbs','Alfie Bass','Vasily Kuznetsov','Robert Lindsay','Tom Courtenay','Julie Christie'];
 const MORE_ACTORS = ['Thora Hird','Jean Alexander','Tony Booth','Warren Mitchell','Rudolph Walker']; // his, 28 December
-const NOT_BLACK = ['Rudolph Walker']; // like Don Warrington, never cast as a character the title calls Afro-Caribbean
-const WARRINGTON = 1/12; // Don Warrington takes the top twelfth of every actor's draw (from 24 December), but is never cast as a character the title calls Afro-Caribbean
-const ENDINGS = ['Foreign','Afro-Caribbean','The Vicar','My Husband','Dead','In','Upstairs','Welsh','Mr Pastry','Miriam Karlin','A Freemason','Also {name}'];
+const NOT_BLACK = ['Rudolph Walker']; // like Don Warrington, never cast as a character the title calls Barbadian
+const WARRINGTON = 1/12; // Don Warrington takes the top twelfth of every actor's draw (from 24 December), but is never cast as a character the title calls Barbadian
+const ENDINGS = ['Foreign','Barbadian','The Vicar','My Husband','Dead','In','Upstairs','Welsh','Mr Pastry','Miriam Karlin','A Freemason','Also {name}'];
 const MORE_ENDINGS = ['On The Council','The Charwoman','Still Here','The Shop Steward']; // his, 28 December: they take the slice of each ending's draw just below The Rabbi's, so every ending but The Rabbi is equally likely
 // X and Chips (his, 30 December): after Curry and Chips (LWT, 1969). The bottom slice of every programme's first draw, at every level:
 // on top, the whole title; inside the formula, the programme the title turns out to be. Every one carries the content warning.
@@ -201,7 +201,7 @@ const PROCESSES = ['the Horner–Wadsworth–Emmons olefination','the Buchwald�
 const LISTS = {instrument: grow(INSTRUMENTS, MORE_INSTRUMENTS), award: AWARDS, period: PERIODS, candidate: CANDIDATES, city: CITIES, accredited: ACCREDITED, county: COUNTIES, process: PROCESSES, crime: CRIMES, panic: PANIC, legal: LEGAL, lost: LOST, disowned: [DISOWNED], cashiered: grow(CASHIERED, ['Jonathan Aitken']), hants: HANTS, midwest: MIDWEST};
 const WARNED = 0.35;   // chance of a content warning
 const WARNING = 'Contains language and attitudes of the time.';
-const WARN_ALWAYS = ['Foreign','Afro-Caribbean']; // these endings always carry the warning ('Foreign' replaced 'Black', his, 31 December)
+const WARN_ALWAYS = ['Foreign','Barbadian']; // these endings always carry the warning ('Foreign' replaced 'Black' and 'Barbadian' replaced 'Afro-Caribbean', his, 31 December)
 const YEARS = [1966, 1989];
 const CARDS = [['#7a2e5d','#ffd65c'],['#1f5f6b','#ffe9b8'],['#a8321f','#ffdf9e'],['#5a3a1a','#ffb347'],['#2f4a8a','#ffd9e0'],['#4b5a1e','#ffe27a']];
 
@@ -212,7 +212,7 @@ function make(seed){
   // One draw from a grown list: the added entries sit in the top slice of each existing entry's share.
   const draw = L => { if (Array.isArray(L)) return pick(L); const u = r(), n = L.base.length, a = L.added.length, i = Math.floor(u * n), f = u * n - i, s = a / (n + a); if (f > 1 - s) return L.added[Math.min(a - 1, Math.floor((f - 1 + s) / s * a))]; return L.dropped && L.dropped.includes(L.base[i]) ? L.added[Math.min(a - 1, Math.floor(f / (1 - s) * a))] : L.base[i]; };
   let flagged = false;
-  const named = [], black = new Set(); // black: the character the title calls Afro-Caribbean
+  const named = [], black = new Set(); // black: the character the title calls Barbadian
   let pastry = false, deepest = 0, watching = false, robo = false, carry = false;
   // One draw decides the sequel: The Next Generation from the bottom of the range, then the moderate ones, and the rare ones from the very top.
   const sequel = u => u < NEXT_GEN ? ': The Next Generation'
@@ -240,7 +240,7 @@ function make(seed){
     named.push(name); if (depth > deepest) deepest = depth;
     let end;
     if (r() < NEST && depth < 40) end = title(depth + 1) + (r() < CREDITED ? ` (${credit()})` : '');
-    else { const u = r(), i = Math.floor(u * ENDINGS.length), f = u * ENDINGS.length - i; const sE = (1 - RABBI) * MORE_ENDINGS.length / (ENDINGS.length + MORE_ENDINGS.length), loE = 1 - RABBI - sE, sC = (1 - RABBI) / (ENDINGS.length + MORE_ENDINGS.length + 1), sP = (1 - RABBI) * PEOPLES.length / (ENDINGS.length + MORE_ENDINGS.length + 1 + PEOPLES.length); end = (f > 1 - RABBI ? 'The Rabbi' : f > loE ? MORE_ENDINGS[Math.min(MORE_ENDINGS.length - 1, Math.floor((f - loE) / sE * MORE_ENDINGS.length))] : f > loE - sC ? CARRYING_ON : f > loE - sC - sP ? PEOPLES[Math.min(PEOPLES.length - 1, Math.floor((f - loE + sC + sP) / sP * PEOPLES.length))] : ENDINGS[i]).replace('{name}', () => { const n = pick(NAMES); named.push(n); return n; }); if (WARN_ALWAYS.includes(end)) flagged = true; if (end === 'Afro-Caribbean') black.add(name); if (end === 'Mr Pastry') pastry = true; }
+    else { const u = r(), i = Math.floor(u * ENDINGS.length), f = u * ENDINGS.length - i; const sE = (1 - RABBI) * MORE_ENDINGS.length / (ENDINGS.length + MORE_ENDINGS.length), loE = 1 - RABBI - sE, sC = (1 - RABBI) / (ENDINGS.length + MORE_ENDINGS.length + 1), sP = (1 - RABBI) * PEOPLES.length / (ENDINGS.length + MORE_ENDINGS.length + 1 + PEOPLES.length); end = (f > 1 - RABBI ? 'The Rabbi' : f > loE ? MORE_ENDINGS[Math.min(MORE_ENDINGS.length - 1, Math.floor((f - loE) / sE * MORE_ENDINGS.length))] : f > loE - sC ? CARRYING_ON : f > loE - sC - sP ? PEOPLES[Math.min(PEOPLES.length - 1, Math.floor((f - loE + sC + sP) / sP * PEOPLES.length))] : ENDINGS[i]).replace('{name}', () => { const n = pick(NAMES); named.push(n); return n; }); if (WARN_ALWAYS.includes(end)) flagged = true; if (end === 'Barbadian') black.add(name); if (end === 'Mr Pastry') pastry = true; }
     const sq = sequel(r()); if (MID_SEQUELS.includes(sq)) robo = true;
     return `Oh ${name}, I Didn’t Know You Were ${end}${sq}`;
   };
