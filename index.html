@@ -105,7 +105,7 @@ const CARRY_ON = [ // half someone's customs, accurate and out of place; half a 
   'Rotating The Stock On A First In, First Out Basis','Applying For Retrospective Planning Permission For The Conservatory'];
 const CARRY_CAST = ['Sid James','Barbara Windsor','Charles Hawtrey','Bernard Bresslaw']; // a slice just below the newer actors'; at least two on every Carry On card
 const CARRYING_ON = 'Carrying On'; // his, 31 December: an ending, from the band just below the newer endings
-const PEOPLES = ['Algonquin','A Shaker','Assyrian','Scythian','Okinawan','A Zoroastrian']; // his, 31 December: endings from the band below Carrying On, each about as likely as any other ending
+const PEOPLES = ['Algonquin','A Shaker','Assyrian','Scythian','Okinawan','A Zoroastrian']; // his, 31 December: endings from the band below Carrying On, each about as likely as any other ending; on Border and Grampian cards, half of them become A Jacobite
 const ASTABLE = 1/100; // the whole title is Mr Astable's, from the top hundredth of every name's first draw (from 25 December)
 const ASTABLE_TITLE = 'Oh Mr Astable, I Didn’t Know You Could Be Used As An Analogue To Digital Converter';
 // You Have Been Watching (from 26 December): the next twentieth of the first name draw rolls the programme's end credits in place of its title card.
@@ -304,6 +304,8 @@ function make(seed){
     const free0 = cast.map((e, i) => i).filter(i => cast[i][0] !== 'Guest starring' && cast[i][0] !== 'Mr Pastry');
     const keep = carryShow ? free0.filter(i => !CARRY_CAST.includes(cast[i][1])) : free0, free = keep.length ? keep : free0; // Gudrun Ure never displaces the Carry On two
     cast[free[Math.floor(r() * free.length)]][1] = 'Gudrun Ure';
+    // A Jacobite (his, 31 December: "only in the Scottish ones"): half the time, each of the six peoples in the title becomes A Jacobite.
+    t = t.replace(new RegExp(`Were (${PEOPLES.join('|')})(?=[ :,(]|$)`, 'g'), (m, p) => r() < 1/2 ? 'Were A Jacobite' : m);
   }
   return {title: t, credit: c, warning, card, sponsor, cast, avail: `Now available ${where}.`, roll};
 }
