@@ -173,8 +173,9 @@ const PERIODS = ['a long weekend','eleven days','a single afternoon','three lunc
 const CANDIDATES = grow(['Alf Landon','Wendell Willkie','Thomas E. Dewey','Adlai Stevenson','Harold Stassen','Estes Kefauver','William E. Miller','Henry Cabot Lodge','John W. Bricker','Henry A. Wallace','Norman Thomas','Eugene McCarthy','Hugh Gaitskell','Rab Butler','Jo Grimond','David Sutch','Hugh Fraser','Reggie Maudling','Jeremy Thorpe'],
   ['Roy Jenkins','Liz Truss','Michael Portillo','Ed Miliband','Rosie Barnes','Michael Heseltine'], // newest first, so earlier additions keep their cards: Michael Heseltine and Rosie Barnes, from 24 December; Ed Miliband, Michael Portillo, Liz Truss and Roy Jenkins, his, 28 December
   ['John W. Bricker','Henry A. Wallace','Harold Stassen','Henry Cabot Lodge']); // dropped 28 December, his rulings (Stassen and Lodge: British readers don't know them); kept in the list so that other cards keep their also-rans
-const CITIES = grow(['Samtredia','Banja Luka','Bielefeld','Kimberley','Schaan','Lethbridge, Alberta','Hurghada','Wanaka','Nuuk','Astana','Sunny Beach','Mahabalipuram','Tiraspol'], // his, 28 December: places you probably aren't going to check (his list gave each twice, which weights them all the same)
-  ['Farnborough, Iowa']);
+const CITIES = Object.assign(grow(['Samtredia','Banja Luka','Bielefeld','Kimberley','Schaan','Lethbridge, Alberta','Hurghada','Wanaka','Nuuk','Astana','Sunny Beach','Mahabalipuram','Tiraspol'], // his, 28 December: places you probably aren't going to check (his list gave each twice, which weights them all the same)
+  ['Farnborough, Iowa'],
+  ['Lethbridge, Alberta','Hurghada']), {spread: true}); // dropped 2 January, his ruling; their draws are spread over the other base cities, so the rest of the cards keep their cities and Farnborough keeps its share
 const ACCREDITED = ['','','','\nAccredited by the {county} County Board of Education.']; // occasionally: 1 in 4
 const COUNTIES = ['Marsabit','Turkana','Wajir','Mandera','Garissa','Isiolo','Samburu','West Pokot','Tana River','Lamu','Kitui','Makueni','Kwale','Baringo','Elgeyo-Marakwet','Nyamira','Siaya','Busia','Homa Bay','Vihiga','Laikipia','Nyandarua','Tharaka-Nithi','Taita-Taveta','Bomet','Narok']; // rural counties of Kenya
 const NOTICE = 'Gilmour & Waters LLP would like it to be known that Mr Waters is no longer a member of our partnership.';
@@ -219,7 +220,7 @@ function rng(seed){return () => {seed = seed + 0x6D2B79F5 | 0; let t = Math.imul
 function make(seed){
   const r = rng(seed), pick = a => a[Math.floor(r() * a.length)];
   // One draw from a grown list: the added entries sit in the top slice of each existing entry's share.
-  const draw = L => { if (Array.isArray(L)) return pick(L); const u = r(), n = L.base.length, a = L.added.length, i = Math.floor(u * n), f = u * n - i, s = a / (n + a); if (f > 1 - s) return L.added[Math.min(a - 1, Math.floor((f - 1 + s) / s * a))]; return L.dropped && L.dropped.includes(L.base[i]) ? L.added[Math.min(a - 1, Math.floor(f / (1 - s) * a))] : L.base[i]; };
+  const draw = L => { if (Array.isArray(L)) return pick(L); const u = r(), n = L.base.length, a = L.added.length, i = Math.floor(u * n), f = u * n - i, s = a / (n + a); if (f > 1 - s) return L.added[Math.min(a - 1, Math.floor((f - 1 + s) / s * a))]; if (L.dropped && L.dropped.includes(L.base[i])) { if (L.spread) { const keep = L.base.filter(x => !L.dropped.includes(x)); return keep[Math.min(keep.length - 1, Math.floor(f / (1 - s) * keep.length))]; } return L.added[Math.min(a - 1, Math.floor(f / (1 - s) * a))]; } return L.base[i]; }; // spread: a dropped entry's draw goes to the remaining base entries, not the added ones
   let flagged = false;
   const named = [], black = new Set(); // black: the character the title calls Barbadian
   let pastry = false, deepest = 0, watching = false, robo = false, carry = false;
