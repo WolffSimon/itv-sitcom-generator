@@ -190,6 +190,7 @@ const DISAVOWALS = ['{disowned}','{disowned}',NOTICE,
   'Northex Defence Dynamics wishes to make clear that none of the weapons in this programme were supplied by it.',
   'Birds Eye would like to make clear that it cannot guarantee it’s chips.',
   'McGough & Co regret that they are unable to accept instructions under {legal}.'];
+const MORE_DISAVOWALS = ['Andrew Mountbatten Naval College, formerly Andrew Mountbatten Royal Naval College, Woking, is permanently closed. Transcripts available on request for transfer students.']; // his, 2 January; newest first. Added disavowals take a slice from the top of each existing one's share, so older cards keep their line
 // From the Traybake generator (his, 31 December): Patten, Henri and Partners, and McGough & Co, the third Mersey poet.
 const PANIC = ['video nasties','acid house','Dungeons & Dragons','glue sniffing','Space Invaders','skateboarding','backwards messages in heavy metal','Ouija boards','punk','satanic ritual abuse','poppers','the Tango Man','Tazos','Tamagotchis','Bart Simpson Mania','the Moonies','Power Rangers','Clackers','Night Trap','Hooch™ brand “Alco Pops”','snuff movies','the Animal Farm video'];
 const LEGAL = ['the Occupiers’ Liability Act','UK GDPR','the Animal By-Products Regulations','the Weights and Measures Act','the Reservoirs Act 1975','the Party Wall etc. Act 1996','the Control of Substances Hazardous to Health Regulations','the Dangerous Dogs Act','the Burial Act 1857','the Unsolicited Goods and Services Act','R v Brown [1993]'];
@@ -307,7 +308,7 @@ function make(seed){
     const year = +c.slice(c.lastIndexOf(', ') + 2), region = c.slice(0, c.lastIndexOf(', '));
     const roman = [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].reduce(([out, n], [v, l]) => { while (n >= v) { out += l; n -= v; } return [out, n]; }, ['', year])[0];
     roll = {gags: lines, next: title(0), copyright: `© ${region} ${roman}`, warning: warning ? 'This programme contained language and attitudes of the time.' : ''};
-    const us = r(); roll.sponsor = us < 3/4 ? agree(fill(fill(DISAVOWALS[Math.min(DISAVOWALS.length - 1, Math.floor(us * 4 / 3 * DISAVOWALS.length))]))) : ROLL_SPONSORS[Math.min(ROLL_SPONSORS.length - 1, Math.floor((us - 3/4) * 4 * ROLL_SPONSORS.length))];
+    const us = r(); roll.sponsor = us < 3/4 ? (() => { const v = us * 4 / 3, n = DISAVOWALS.length, a = MORE_DISAVOWALS.length, i = Math.floor(v * n), f = v * n - i, s = a / (n + a); const older = agree(fill(fill(DISAVOWALS[Math.min(n - 1, i)]))); return f > 1 - s ? MORE_DISAVOWALS[Math.min(a - 1, Math.floor((f - 1 + s) / s * a))] : older; })() : ROLL_SPONSORS[Math.min(ROLL_SPONSORS.length - 1, Math.floor((us - 3/4) * 4 * ROLL_SPONSORS.length))];
   }
   // Border and Grampian: drawn last, so no other card is touched.
   if (SCOTTISH.includes(c.slice(0, c.lastIndexOf(', ')))) {
